@@ -70,27 +70,23 @@ const TYPE_ICONS = {
   file: faFile,
 };
 
-const TYPE_GRADIENTS = {
-  video:  'from-violet-900/80 to-violet-700/60',
-  pdf:    'from-red-900/80 to-red-700/60',
-  audio:  'from-emerald-900/80 to-emerald-700/60',
-  code:   'from-sky-900/80 to-sky-700/60',
-  text:   'from-slate-800/80 to-slate-600/60',
-  file:   'from-zinc-800/80 to-zinc-600/60',
-};
+function fileExt(name) {
+  return name.includes('.') ? name.split('.').pop().toUpperCase().slice(0, 4) : null;
+}
 
-function FilePlaceholder({ file, icon }) {
-  const gradient = TYPE_GRADIENTS[file.displayType] || TYPE_GRADIENTS.file;
-  const ext = file.originalName.includes('.')
-    ? file.originalName.split('.').pop().toUpperCase().slice(0, 4)
-    : null;
-
+function FileMeta({ file }) {
+  const ext = fileExt(file.originalName);
   return (
-    <div className={`w-full h-full bg-linear-to-br ${gradient} flex flex-col items-center justify-center gap-2 group-hover:brightness-110 transition-all`}>
-      <FontAwesomeIcon icon={icon} className="h-10 w-10 text-white/70" />
-      {ext && (
-        <span className="text-[10px] font-bold tracking-widest text-white/50 uppercase">{ext}</span>
-      )}
+    <span className="font-mono text-xs text-muted-foreground tabular-nums truncate">
+      {ext && `${ext} · `}{fmtSize(file.size)}
+    </span>
+  );
+}
+
+function FilePlaceholder({ icon }) {
+  return (
+    <div className="w-full h-full bg-muted/40 flex items-center justify-center group-hover:bg-muted/60 transition-colors">
+      <FontAwesomeIcon icon={icon} className="h-8 w-8 text-muted-foreground/70" />
     </div>
   );
 }
@@ -103,7 +99,7 @@ function FileThumbnail({ file, icon }) {
       <img
         src={`/f/${file.shortId}/raw`}
         alt={file.originalName}
-        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+        className="w-full h-full object-cover"
         loading="lazy"
       />
     );
@@ -115,7 +111,7 @@ function FileThumbnail({ file, icon }) {
         <img
           src={`/f/${file.shortId}/thumb`}
           alt={file.originalName}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+          className="w-full h-full object-cover"
           loading="lazy"
           onError={() => setThumbError(true)}
         />
@@ -128,7 +124,7 @@ function FileThumbnail({ file, icon }) {
     );
   }
 
-  return <FilePlaceholder file={file} icon={icon} />;
+  return <FilePlaceholder icon={icon} />;
 }
 
 function FileCard({ file, user, onDelete, selectMode, selected, onToggleSelect }) {
@@ -194,14 +190,13 @@ function FileCard({ file, user, onDelete, selectMode, selected, onToggleSelect }
             <Checkbox checked={selected} onCheckedChange={() => onToggleSelect(file.shortId)} />
           </div>
         </div>
-        <div className="p-3 space-y-1">
+        <div className="p-3 flex flex-col gap-2">
           <p className="text-sm font-medium truncate" title={file.originalName}>{file.originalName}</p>
-          <div className="flex items-center justify-between">
-            <Badge variant="secondary" className="text-xs px-1.5 py-0">{file.displayType}</Badge>
-            <span className="text-xs text-muted-foreground">{fmtSize(file.size)}</span>
+          <div className="flex items-center h-6">
+            <FileMeta file={file} />
           </div>
           {file.tags?.length > 0 && (
-            <div className="flex flex-wrap gap-1 pt-0.5">
+            <div className="flex flex-wrap gap-1">
               {file.tags.slice(0, 3).map((tag) => (
                 <Badge key={tag} variant="outline" className="text-xs px-1 py-0">{tag}</Badge>
               ))}
@@ -223,20 +218,17 @@ function FileCard({ file, user, onDelete, selectMode, selected, onToggleSelect }
             <div className="aspect-square bg-muted/30 flex items-center justify-center overflow-hidden">
               <FileThumbnail file={file} icon={icon} />
             </div>
-            <div className="p-3 space-y-1">
+            <div className="p-3 flex flex-col gap-2">
               <p className="text-sm font-medium truncate" title={file.originalName}>
                 {file.originalName}
               </p>
-              <div className="flex items-center justify-between">
-                <Badge variant="secondary" className="text-xs px-1.5 py-0">
-                  {file.displayType}
-                </Badge>
-                <div className="flex items-center gap-1">
-                  <span className="text-xs text-muted-foreground">{fmtSize(file.size)}</span>
+              <div className="flex items-center justify-between gap-2 h-6">
+                <FileMeta file={file} />
+                <div className="flex items-center">
                   {/* Touch-friendly actions menu */}
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild onClick={(e) => e.preventDefault()}>
-                      <button className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-accent">
+                      <button className="-mr-1 h-6 w-6 flex items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">
                         <FontAwesomeIcon icon={faEllipsisVertical} className="h-3.5 w-3.5" />
                       </button>
                     </DropdownMenuTrigger>
@@ -293,14 +285,14 @@ function FileCard({ file, user, onDelete, selectMode, selected, onToggleSelect }
                 </div>
               </div>
               {tags.length > 0 && (
-                <div className="flex flex-wrap gap-1 pt-0.5">
+                <div className="flex flex-wrap gap-1">
                   {tags.slice(0, 3).map((tag) => (
                     <Badge key={tag} variant="outline" className="text-xs px-1 py-0">{tag}</Badge>
                   ))}
                 </div>
               )}
               {file.uploader && (
-                <div className="flex items-center gap-1.5 mt-0.5">
+                <div className="flex items-center gap-2">
                   <UserAvatar avatarUrl={file.uploader.avatarUrl} size="xs" />
                   <p className="text-xs text-muted-foreground truncate">{file.uploader.username}</p>
                 </div>
@@ -585,19 +577,19 @@ export default function Gallery() {
       {/* Header */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold">{t('gallery.title')}</h1>
-          <p className="text-sm text-muted-foreground mt-0.5">
+          <h1 className="text-2xl font-semibold">{t('gallery.title')}</h1>
+          <p className="text-sm text-muted-foreground mt-1 tabular-nums">
             {t('gallery.filesCount', { count: total })}
             {user?.role !== 'admin' ? ` ${t('gallery.filesOwned')}` : ''}
           </p>
         </div>
         <div className="flex gap-2">
-          <Button variant={selectMode ? 'secondary' : 'outline-solid'} onClick={toggleSelectMode} className="gap-1.5">
+          <Button variant={selectMode ? 'secondary' : 'outline'} onClick={toggleSelectMode} className="h-10">
             <FontAwesomeIcon icon={faCheckSquare} className="h-3.5 w-3.5" />
             {selectMode ? t('gallery.cancelSelect') : t('gallery.selectMode')}
           </Button>
-          <Button asChild>
-            <Link to="/upload"><FontAwesomeIcon icon={faUpload} className="h-4 w-4 mr-2" />{t('gallery.upload')}</Link>
+          <Button asChild className="h-10">
+            <Link to="/upload"><FontAwesomeIcon icon={faUpload} className="h-4 w-4" />{t('gallery.upload')}</Link>
           </Button>
         </div>
       </div>
@@ -663,7 +655,7 @@ export default function Gallery() {
           {allTags.map((t_) => (
             <Badge
               key={t_}
-              variant={tag === t_ ? 'default' : 'outline-solid'}
+              variant={tag === t_ ? 'default' : 'outline'}
               className="cursor-pointer"
               onClick={() => setSearchParams({ q, type, tag: tag === t_ ? '' : t_, ...(uploader && { uploader }), page: 1 })}
             >
