@@ -426,7 +426,7 @@ export default function AdminUsers() {
                     )}
                   </TableCell>
                   <TableCell>
-                    <Badge variant={u.isActive ? 'outline-solid' : 'destructive'} className={u.isActive ? 'border-green-500/50 text-green-400' : ''}>
+                    <Badge variant={u.isActive ? 'outline' : 'destructive'} className={u.isActive ? 'border-green-500/50 text-green-400' : ''}>
                       {u.isActive ? t('adminUsers.statusActive') : t('adminUsers.statusInactive')}
                     </Badge>
                   </TableCell>
