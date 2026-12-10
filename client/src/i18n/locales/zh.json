@@ -456,7 +456,14 @@
     "action_forgot_password": "忘记密码",
     "action_reset_password": "重置密码",
     "action_verify_email": "验证邮件",
-    "action_change_email": "更改邮件"
+    "action_change_email": "更改邮件",
+    "action_paste_create": "创建粘贴",
+    "action_paste_edit": "编辑粘贴",
+    "action_paste_delete": "删除粘贴",
+    "group_activity": "活动",
+    "group_account": "账户与安全",
+    "group_admin": "管理",
+    "group_delete": "删除"
   },
   "adminImport": {
     "title": "从 XBackBone 迁移",

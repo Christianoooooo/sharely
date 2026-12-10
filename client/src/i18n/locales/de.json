@@ -608,6 +608,13 @@
     "action_reset_password": "Passwort zurückgesetzt",
     "action_verify_email": "E-Mail verifiziert",
     "action_change_email": "E-Mail geändert",
+    "action_paste_create": "Paste erstellen",
+    "action_paste_edit": "Paste bearbeiten",
+    "action_paste_delete": "Paste löschen",
+    "group_activity": "Aktivität",
+    "group_account": "Konto & Sicherheit",
+    "group_admin": "Administration",
+    "group_delete": "Löschungen",
     "exportCsv": "CSV exportieren",
     "exporting": "Exportiere..."
   },
