@@ -337,7 +337,7 @@ export default function Collections() {
     <div className="max-w-3xl mx-auto space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">{t('collections.title')}</h1>
+          <h1 className="text-2xl font-semibold">{t('collections.title')}</h1>
           <p className="text-sm text-muted-foreground">{t('collections.subtitle')}</p>
         </div>
         <CreateCollectionDialog onCreated={handleCreated} />
