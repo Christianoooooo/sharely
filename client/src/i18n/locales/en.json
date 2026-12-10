@@ -259,6 +259,7 @@
     "copyUrl": "Copy URL",
     "download": "Download",
     "raw": "Raw",
+    "moreActions": "More actions",
     "delete": "Delete",
     "deleteTitle": "Delete file?",
     "deleteDescription": "\"{{name}}\" will be permanently deleted. This cannot be undone.",

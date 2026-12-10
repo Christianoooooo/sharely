@@ -217,6 +217,7 @@
     "copyUrl": "复制链接",
     "download": "下载",
     "raw": "原始",
+    "moreActions": "更多操作",
     "delete": "删除",
     "deleteTitle": "删除文件？",
     "deleteDescription": "\"{{name}}\" 将被永久删除。此操作无法撤销。",

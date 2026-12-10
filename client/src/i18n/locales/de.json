@@ -259,6 +259,7 @@
     "copyUrl": "URL kopieren",
     "download": "Herunterladen",
     "raw": "Roh",
+    "moreActions": "Weitere Aktionen",
     "delete": "Löschen",
     "deleteTitle": "Datei löschen?",
     "deleteDescription": "\"{{name}}\" wird dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",

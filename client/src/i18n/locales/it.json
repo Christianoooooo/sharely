@@ -217,6 +217,7 @@
     "copyUrl": "Copia URL",
     "download": "Scarica",
     "raw": "Raw",
+    "moreActions": "Altre azioni",
     "delete": "Elimina",
     "deleteTitle": "Eliminare il file?",
     "deleteDescription": "\"{{name}}\" verrà eliminato definitivamente. Questa azione non può essere annullata.",
