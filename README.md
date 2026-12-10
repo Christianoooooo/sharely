@@ -27,14 +27,14 @@ A self-hosted file sharing platform with a clean web interface, ShareX integrati
 - **Email verification & password reset** — Requires SMTP configuration; tokens expire after 24 h (verification) / 1 h (reset)
 - **User management** — Role-based access control (admin/user), account activation/deactivation, custom folder names
 - **Storage quotas** — Per-user storage limits with a configurable site-wide default; uploads are rejected once a user reaches their quota, and each user sees their own usage in Settings
-- **Admin dashboard** — Stats overview, manage all users and files, audit log with CSV export
+- **Admin dashboard** — Stats overview, manage all users and files, audit log filterable by user and action, with CSV export
 - **Real-time UI** — WebSocket-powered live updates: file view counters, gallery refresh on upload/delete, admin stats and audit log stream in real time
 - **XBackBone migration** — Import your existing XBackBone installation including files and metadata
 - **Short links** — Every file gets a random 24-character short ID (e.g. `/f/3f9a…`); older 8-character IDs keep working
 - **Delete tokens** — Each file carries a unique deletion token so ShareX (or any client) can delete files without a session
 - **Security** — Dangerous file types (`.exe`, `.bat`, `.sh`, `.php`, `.ps1`, …) are blocked on upload; only passive media is shown inline, everything else is sent as a download; optional encryption at rest; token-protected first-run setup; sessions revalidated on every request; rate limiting on uploads, logins, password checks, account actions, ID lookups and WebSocket messages; security headers (CSP, HSTS, Referrer-Policy); access logs without full IPs or tokens
 - **Docker-ready** — Single `docker compose up` gets you running
-- **GDPR-ready** — Privacy policy & Terms of Service pages (configurable), data export (Art. 20), account deletion (Art. 17), audit log with 90-day auto-expiry, configurable file retention, API key hashing, and optional Cloudflare Analytics cookie consent out of the box
+- **GDPR-ready** — Privacy policy & Terms of Service pages (configurable, linked from every page including public file, share and collection links), data export (Art. 20), account deletion (Art. 17), audit log with 90-day auto-expiry, configurable file retention, API key hashing, and optional Cloudflare Analytics cookie consent out of the box
 
 ### Screenshots
 
@@ -45,6 +45,10 @@ A self-hosted file sharing platform with a clean web interface, ShareX integrati
 | Upload | Admin Dashboard |
 |---|---|
 | ![Upload](docs/assets/upload.png) | ![Admin](docs/assets/admin.png) |
+
+| Share Link (public) | Audit Log |
+|---|---|
+| ![Share Link](docs/assets/share.png) | ![Audit Log](docs/assets/auditlog.png) |
 
 ## Quick Start
 
@@ -461,7 +465,7 @@ sharely/
 │       ├── i18n/           # i18next config + 8 locale JSON files
 │       ├── hooks/
 │       │   └── useWebSocket.js   # React hook for WS connection & events
-│       ├── pages/          # Upload, Gallery, FileView, Collections, Settings, Admin pages
+│       ├── pages/          # Upload, Gallery, Collections, Pastes, Settings, Admin and public view pages
 │       └── components/     # UI components
 ├── e2e/                    # Playwright end-to-end tests
 ├── scripts/
@@ -485,8 +489,8 @@ sharely/
 | Database | MongoDB (Mongoose) |
 | Real-time | WebSocket (`ws`) |
 | Email | Nodemailer |
-| Frontend | React 18, React Router, Vite |
-| Styling | Tailwind CSS, Radix UI |
+| Frontend | React 19, React Router 7, Vite |
+| Styling | Tailwind CSS 4, shadcn/ui (Radix UI) |
 | i18n | i18next |
 | File uploads | Multer (standard) + chunked upload (custom) |
 | Auth | express-session, bcryptjs |
