@@ -3,15 +3,21 @@ import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faDownload, faLock, faHourglass, faCircleXmark, faFolder,
-  faArrowUpRightFromSquare, faXmark,
+  faArrowUpRightFromSquare, faXmark, faFile, faFileLines, faVideo, faMusic,
 } from '@fortawesome/free-solid-svg-icons';
-import { fmtSize, fmtDate } from '@/lib/utils';
+import { fmtSize, fmtDate, fileExt } from '@/lib/utils';
+
+function mimeIcon(mimeType = '') {
+  if (mimeType.startsWith('video/')) return faVideo;
+  if (mimeType.startsWith('audio/')) return faMusic;
+  if (mimeType === 'application/pdf' || mimeType.startsWith('text/')) return faFileLines;
+  return faFile;
+}
 import { QrCodePopover } from '@/components/QrCodePopover';
 import { useAuth } from '@/context/AuthContext';
 import { Layout } from '@/components/Layout';
@@ -42,9 +48,9 @@ function FileCard({ file, collShortId, isOwner, onRemoved }) {
   }
 
   return (
-    <div className="group relative bg-card border rounded-lg overflow-hidden hover:shadow-md transition-shadow">
+    <div className="group relative bg-card border rounded-lg overflow-hidden hover:border-primary/60 transition-colors">
       <Link to={`/f/${file.shortId}`} className="block">
-        <div className="aspect-video bg-muted flex items-center justify-center overflow-hidden">
+        <div className="aspect-video bg-muted/40 flex items-center justify-center overflow-hidden">
           {showThumbnail && thumbSrc ? (
             <img
               src={thumbSrc}
@@ -54,31 +60,33 @@ function FileCard({ file, collShortId, isOwner, onRemoved }) {
             />
           ) : (
             <FontAwesomeIcon
-              icon={faFolder}
-              className="h-10 w-10 text-muted-foreground opacity-30"
+              icon={mimeIcon(file.mimeType)}
+              className="h-8 w-8 text-muted-foreground/70"
             />
           )}
         </div>
-        <div className="p-2">
-          <p className="text-xs font-medium truncate" title={file.originalName}>
+        <div className="p-3 flex flex-col gap-1">
+          <p className="text-sm font-medium truncate" title={file.originalName}>
             {file.originalName}
           </p>
-          <p className="text-xs text-muted-foreground">{fmtSize(file.size)}</p>
+          <p className="font-mono text-xs text-muted-foreground tabular-nums truncate">
+            {fileExt(file.originalName) && `${fileExt(file.originalName)} · `}{fmtSize(file.size)}
+          </p>
         </div>
       </Link>
-      <div className="absolute top-1 right-1 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
         <Button size="icon" variant="secondary" className="h-6 w-6" asChild>
-          <a href={`/f/${file.shortId}/download`} title="Download" onClick={(e) => e.stopPropagation()}>
+          <a href={`/f/${file.shortId}/download`} title={t('fileView.download')} aria-label={t('fileView.download')} onClick={(e) => e.stopPropagation()}>
             <FontAwesomeIcon icon={faDownload} className="h-3 w-3" />
           </a>
         </Button>
         <Button size="icon" variant="secondary" className="h-6 w-6" asChild>
-          <a href={`/f/${file.shortId}/raw`} target="_blank" rel="noreferrer" title="View raw" onClick={(e) => e.stopPropagation()}>
+          <a href={`/f/${file.shortId}/raw`} target="_blank" rel="noreferrer" title={t('fileView.raw')} aria-label={t('fileView.raw')} onClick={(e) => e.stopPropagation()}>
             <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="h-3 w-3" />
           </a>
         </Button>
         {isOwner && (
-          <Button size="icon" variant="destructive" className="h-6 w-6" onClick={handleRemove} title={t('collections.removeFile')}>
+          <Button size="icon" variant="secondary" className="h-6 w-6 hover:text-destructive" onClick={handleRemove} title={t('collections.removeFile')} aria-label={t('collections.removeFile')}>
             <FontAwesomeIcon icon={faXmark} className="h-3 w-3" />
           </Button>
         )}
@@ -143,8 +151,8 @@ function CollectionViewInner() {
   if (status === 'error') {
     return (
       <div className="flex flex-col items-center gap-4 py-24">
-        <FontAwesomeIcon icon={faCircleXmark} className="h-12 w-12 text-destructive opacity-60" />
-        <p className="text-xl font-semibold">{errorMsg}</p>
+        <FontAwesomeIcon icon={faCircleXmark} className="h-10 w-10 text-muted-foreground opacity-60" />
+        <p className="text-lg font-medium">{errorMsg}</p>
         <Button asChild variant="outline"><Link to="/">{t('collectionView.goHome')}</Link></Button>
       </div>
     );
@@ -155,12 +163,14 @@ function CollectionViewInner() {
       <div className="flex justify-center py-16">
         <Card className="w-full max-w-sm">
           <CardContent className="pt-6 space-y-4">
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <FontAwesomeIcon icon={faLock} className="h-4 w-4" />
-              <span className="font-medium">{t('collectionView.passwordRequired')}</span>
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <FontAwesomeIcon icon={faLock} className="h-4 w-4 text-muted-foreground" />
+                <span className="font-medium">{t('collectionView.passwordRequired')}</span>
+              </div>
+              <p className="text-sm text-muted-foreground truncate">{coll?.name}</p>
+              {coll?.description && <p className="text-sm text-muted-foreground">{coll.description}</p>}
             </div>
-            <p className="text-sm font-medium">{coll?.name}</p>
-            {coll?.description && <p className="text-sm text-muted-foreground">{coll.description}</p>}
             <form onSubmit={handleVerify} className="space-y-3">
               <div className="space-y-1">
                 <Label htmlFor="pw">{t('collectionView.passwordLabel')}</Label>
@@ -187,37 +197,37 @@ function CollectionViewInner() {
     <div className="max-w-5xl mx-auto space-y-4">
       <Card>
         <CardContent className="p-4">
-          <div className="flex items-start gap-3">
-            <FontAwesomeIcon icon={faFolder} className="h-5 w-5 text-muted-foreground mt-0.5" />
+          <div className="flex items-start gap-3 flex-wrap">
+            <FontAwesomeIcon icon={faFolder} className="h-5 w-5 text-muted-foreground mt-1" />
             <div className="min-w-0 flex-1">
               <h1 className="font-semibold text-lg">{coll.name}</h1>
               {coll.description && (
                 <p className="text-sm text-muted-foreground mt-1">{coll.description}</p>
               )}
-              <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 text-sm text-muted-foreground">
                 <span>{t('collectionView.by', { owner: coll.owner })}</span>
-                <Badge variant="secondary">
+                <span className="tabular-nums">
                   {t('collectionView.fileCount', { count: coll.files.length })}
-                </Badge>
+                </span>
                 {coll.expiresAt && (
-                  <span className="flex items-center gap-1">
+                  <span className="flex items-center gap-1.5">
                     <FontAwesomeIcon icon={faHourglass} className="h-3.5 w-3.5" />
                     {t('collectionView.expiresAt', { date: fmtDate(coll.expiresAt) })}
                   </span>
                 )}
                 {coll.hasPassword && (
-                  <span className="flex items-center gap-1 text-amber-600">
+                  <span className="flex items-center gap-1.5">
                     <FontAwesomeIcon icon={faLock} className="h-3.5 w-3.5" />
                     {t('collectionView.protected')}
                   </span>
                 )}
-                <span className="text-xs">{fmtDate(coll.createdAt)}</span>
+                <span>{fmtDate(coll.createdAt)}</span>
               </div>
             </div>
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
               <QrCodePopover url={typeof window !== 'undefined' ? window.location.href : ''} filename={coll.name} />
               {coll.files.length > 0 && (
-                <Button variant="outline" size="sm" className="gap-1.5" asChild>
+                <Button size="sm" className="gap-1.5" asChild>
                   <a href={`/api/collections/${coll.shortId}/zip`} download>
                     <FontAwesomeIcon icon={faDownload} className="h-3.5 w-3.5" />
                     {t('collectionView.downloadAll')}

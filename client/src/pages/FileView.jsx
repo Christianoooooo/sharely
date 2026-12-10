@@ -61,9 +61,9 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
-import { fmtSize, fmtDate } from '@/lib/utils';
+import { fmtSize, fmtDate, fileExt } from '@/lib/utils';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faDownload, faTrash, faCopy, faArrowUpRightFromSquare, faEye, faCalendar, faLink, faFolderPlus, faTag, faXmark, faAlignLeft, faBomb } from '@fortawesome/free-solid-svg-icons';
+import { faDownload, faTrash, faCopy, faArrowUpRightFromSquare, faEye, faCalendar, faLink, faFolderPlus, faTag, faXmark, faAlignLeft, faHourglass } from '@fortawesome/free-solid-svg-icons';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { DateTimePicker } from '@/components/ui/date-time-picker';
@@ -101,6 +101,7 @@ function CodeViewer({ shortId, lang }) {
 }
 
 function FileViewer({ file }) {
+  const { t } = useTranslation();
   const { displayType, shortId, mimeType } = file;
   const ext = (file.originalName.split('.').pop() || '').toLowerCase();
 
@@ -117,7 +118,7 @@ function FileViewer({ file }) {
 
   if (displayType === 'image') {
     return (
-      <div className="flex items-center justify-center p-4 min-h-[60vh]">
+      <div className="flex items-center justify-center p-4 sm:min-h-[60vh]">
         <img
           src={`/f/${shortId}/raw`}
           alt={file.originalName}
@@ -156,11 +157,11 @@ function FileViewer({ file }) {
 
   return (
     <div className="flex flex-col items-center justify-center py-20 gap-4 text-muted-foreground">
-      <FontAwesomeIcon icon={faDownload} className="h-16 w-16 opacity-20" />
+      <FontAwesomeIcon icon={faDownload} className="h-12 w-12 opacity-20" />
       <p className="text-lg font-medium">{file.originalName}</p>
-      <p className="text-sm">{fmtSize(file.size)}</p>
+      <p className="text-sm tabular-nums">{fmtSize(file.size)}</p>
       <Button asChild>
-        <a href={`/f/${shortId}/download`}><FontAwesomeIcon icon={faDownload} className="h-4 w-4 mr-2" />Download</a>
+        <a href={`/f/${shortId}/download`}><FontAwesomeIcon icon={faDownload} className="h-4 w-4" />{t('fileView.download')}</a>
       </Button>
     </div>
   );
@@ -325,20 +326,21 @@ function FileViewInner() {
               <h1 className="font-semibold text-lg truncate" title={file.originalName}>
                 {file.originalName}
               </h1>
-              <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-muted-foreground">
-                <Badge variant="secondary">{file.displayType}</Badge>
-                <span>{fmtSize(file.size)}</span>
-                <span className="flex items-center gap-1"><FontAwesomeIcon icon={faEye} className="h-3.5 w-3.5" />{file.views}</span>
-                {file.uploader && <span className="flex items-center gap-1"><UserAvatar avatarUrl={file.uploader.avatarUrl} size="xs" />{file.uploader.username}</span>}
-                <span className="flex items-center gap-1"><FontAwesomeIcon icon={faCalendar} className="h-3.5 w-3.5" />{fmtDate(file.createdAt)}</span>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 text-sm text-muted-foreground">
+                <span className="font-mono text-xs tabular-nums">
+                  {fileExt(file.originalName) && `${fileExt(file.originalName)} · `}{fmtSize(file.size)}
+                </span>
+                <span className="flex items-center gap-1.5 tabular-nums"><FontAwesomeIcon icon={faEye} className="h-3.5 w-3.5" />{file.views}</span>
+                {file.uploader && <span className="flex items-center gap-1.5"><UserAvatar avatarUrl={file.uploader.avatarUrl} size="xs" />{file.uploader.username}</span>}
+                <span className="flex items-center gap-1.5"><FontAwesomeIcon icon={faCalendar} className="h-3.5 w-3.5" />{fmtDate(file.createdAt)}</span>
               </div>
             </div>
             <div className="flex gap-2 flex-wrap w-full sm:w-auto">
+              <Button size="sm" asChild className="gap-1.5">
+                <a href={`/f/${shortId}/download`}><FontAwesomeIcon icon={faDownload} className="h-3.5 w-3.5" />{t('fileView.download')}</a>
+              </Button>
               <Button variant="outline" size="sm" onClick={copyUrl} className="gap-1.5">
                 <FontAwesomeIcon icon={faCopy} className="h-3.5 w-3.5" />{t('fileView.copyUrl')}
-              </Button>
-              <Button variant="outline" size="sm" asChild className="gap-1.5">
-                <a href={`/f/${shortId}/download`}><FontAwesomeIcon icon={faDownload} className="h-3.5 w-3.5" />{t('fileView.download')}</a>
               </Button>
               <Button variant="outline" size="sm" asChild className="gap-1.5">
                 <a href={`/f/${shortId}/raw`} target="_blank" rel="noreferrer">
@@ -362,7 +364,7 @@ function FileViewInner() {
               {canDelete && (
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <Button variant="destructive" size="sm" className="gap-1.5">
+                    <Button variant="outline" size="sm" className="gap-1.5 text-destructive hover:text-destructive">
                       <FontAwesomeIcon icon={faTrash} className="h-3.5 w-3.5" />{t('fileView.delete')}
                     </Button>
                   </AlertDialogTrigger>
@@ -385,6 +387,11 @@ function FileViewInner() {
             </div>
           </div>
         </CardContent>
+      </Card>
+
+      {/* Viewer */}
+      <Card className="overflow-hidden">
+        <FileViewer file={file} />
       </Card>
 
       {/* Tags */}
@@ -458,7 +465,7 @@ function FileViewInner() {
         <Card>
           <CardContent className="p-4 space-y-3">
             <div className="flex items-center gap-2 text-muted-foreground">
-              <FontAwesomeIcon icon={faBomb} className="h-3.5 w-3.5 shrink-0" />
+              <FontAwesomeIcon icon={faHourglass} className="h-3.5 w-3.5 shrink-0" />
               <span className="text-sm font-medium">{t('fileView.selfDestruct')}</span>
             </div>
             <p className="text-xs text-muted-foreground">{t('fileView.selfDestructHint')}</p>
@@ -490,11 +497,6 @@ function FileViewInner() {
           </CardContent>
         </Card>
       )}
-
-      {/* Viewer */}
-      <Card className="overflow-hidden">
-        <FileViewer file={file} />
-      </Card>
     </div>
   );
 }
