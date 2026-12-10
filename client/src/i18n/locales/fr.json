@@ -217,6 +217,7 @@
     "copyUrl": "Copier l'URL",
     "download": "Télécharger",
     "raw": "Brut",
+    "moreActions": "Plus d'actions",
     "delete": "Supprimer",
     "deleteTitle": "Supprimer le fichier ?",
     "deleteDescription": "\"{{name}}\" sera supprimé définitivement. Cette action est irréversible.",

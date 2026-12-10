@@ -217,6 +217,7 @@
     "copyUrl": "Copiar URL",
     "download": "Descargar",
     "raw": "Sin formato",
+    "moreActions": "Más acciones",
     "delete": "Eliminar",
     "deleteTitle": "¿Eliminar archivo?",
     "deleteDescription": "\"{{name}}\" se eliminará permanentemente. No se puede deshacer.",

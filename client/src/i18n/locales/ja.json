@@ -217,6 +217,7 @@
     "copyUrl": "URLをコピー",
     "download": "ダウンロード",
     "raw": "RAW",
+    "moreActions": "その他の操作",
     "delete": "削除",
     "deleteTitle": "ファイルを削除しますか？",
     "deleteDescription": "\"{{name}}\" は完全に削除されます。この操作は元に戻せません。",
