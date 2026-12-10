@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
-import { LanguageSelector } from '@/components/LanguageSelector';
+import { PublicLayout } from '@/components/PublicLayout';
 
 function SignupForm({ className, ...props }) {
   const { register, smtpEnabled } = useAuth();
@@ -155,13 +155,10 @@ function SignupForm({ className, ...props }) {
 
 export default function Register() {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+    <PublicLayout maxWidth="max-w-5xl" centered>
       <div className="w-full max-w-sm">
-        <div className="flex justify-end mb-4">
-          <LanguageSelector />
-        </div>
         <SignupForm />
       </div>
-    </div>
+    </PublicLayout>
   );
 }

@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
-import { LanguageSelector } from '@/components/LanguageSelector';
+import { PublicLayout } from '@/components/PublicLayout';
 
 function LoginForm({ className, ...props }) {
   const { login, smtpEnabled } = useAuth();
@@ -98,13 +98,10 @@ function LoginForm({ className, ...props }) {
 
 export default function Login() {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+    <PublicLayout maxWidth="max-w-5xl" centered>
       <div className="w-full max-w-sm">
-        <div className="flex justify-end mb-4">
-          <LanguageSelector />
-        </div>
         <LoginForm />
       </div>
-    </div>
+    </PublicLayout>
   );
 }
