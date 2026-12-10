@@ -21,6 +21,7 @@ function mimeIcon(mimeType = '') {
 import { QrCodePopover } from '@/components/QrCodePopover';
 import { useAuth } from '@/context/AuthContext';
 import { Layout } from '@/components/Layout';
+import { PublicLayout } from '@/components/PublicLayout';
 import { useToast } from '@/hooks/use-toast';
 
 function FileCard({ file, collShortId, isOwner, onRemoved }) {
@@ -266,11 +267,5 @@ export default function CollectionView() {
   if (user) {
     return <Layout><CollectionViewInner /></Layout>;
   }
-  return (
-    <div className="min-h-screen flex flex-col">
-      <div className="max-w-5xl mx-auto w-full px-4 py-6 flex-1">
-        <CollectionViewInner />
-      </div>
-    </div>
-  );
+  return <PublicLayout maxWidth="max-w-5xl"><CollectionViewInner /></PublicLayout>;
 }

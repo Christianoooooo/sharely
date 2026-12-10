@@ -15,6 +15,7 @@ import {
 import { fmtDate } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { Layout } from '@/components/Layout';
+import { PublicLayout } from '@/components/PublicLayout';
 import { useToast } from '@/hooks/use-toast';
 import hljs from '@/lib/highlight';
 import 'highlight.js/styles/github-dark.min.css';
@@ -194,11 +195,5 @@ function PasteViewInner() {
 export default function PasteView() {
   const { user } = useAuth();
   if (user) return <Layout><PasteViewInner /></Layout>;
-  return (
-    <div className="min-h-screen flex flex-col">
-      <div className="max-w-4xl mx-auto w-full px-4 py-6 flex-1">
-        <PasteViewInner />
-      </div>
-    </div>
-  );
+  return <PublicLayout maxWidth="max-w-4xl"><PasteViewInner /></PublicLayout>;
 }

@@ -51,6 +51,7 @@ hljs.registerLanguage('lua', lua);
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { Layout } from '@/components/Layout';
+import { PublicLayout } from '@/components/PublicLayout';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -508,12 +509,5 @@ export default function FileView() {
   if (user) {
     return <Layout><FileViewInner /></Layout>;
   }
-  // Public access — no layout navbar
-  return (
-    <div className="min-h-screen flex flex-col">
-      <div className="max-w-5xl mx-auto w-full px-4 py-6 flex-1">
-        <FileViewInner />
-      </div>
-    </div>
-  );
+  return <PublicLayout maxWidth="max-w-5xl"><FileViewInner /></PublicLayout>;
 }

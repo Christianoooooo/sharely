@@ -13,6 +13,7 @@ import {
 import { fmtSize, fmtDate, fileExt } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { Layout } from '@/components/Layout';
+import { PublicLayout } from '@/components/PublicLayout';
 
 function ShareViewInner() {
   const { token } = useParams();
@@ -202,11 +203,5 @@ export default function ShareView() {
   if (user) {
     return <Layout><ShareViewInner /></Layout>;
   }
-  return (
-    <div className="min-h-screen flex flex-col">
-      <div className="max-w-3xl mx-auto w-full px-4 py-6 flex-1">
-        <ShareViewInner />
-      </div>
-    </div>
-  );
+  return <PublicLayout maxWidth="max-w-3xl"><ShareViewInner /></PublicLayout>;
 }
