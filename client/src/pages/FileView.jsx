@@ -64,7 +64,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { fmtSize, fmtDate, fileExt } from '@/lib/utils';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faDownload, faTrash, faCopy, faArrowUpRightFromSquare, faEye, faCalendar, faLink, faFolderPlus, faTag, faXmark, faAlignLeft, faHourglass, faEllipsisVertical } from '@fortawesome/free-solid-svg-icons';
+import { faDownload, faTrash, faCopy, faArrowUpRightFromSquare, faEye, faCalendar, faLink, faFolderPlus, faTag, faXmark, faAlignLeft, faHourglass, faEllipsisVertical, faQrcode } from '@fortawesome/free-solid-svg-icons';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
@@ -77,6 +77,7 @@ import { UserAvatar } from '@/components/UserAvatar';
 import { useWebSocket } from '@/hooks/useWebSocket';
 import { ShareLinkDialog } from '@/components/ShareLinkDialog';
 import { AddToCollectionDialog } from '@/components/AddToCollectionDialog';
+import { QrCodePopover } from '@/components/QrCodePopover';
 
 function CodeViewer({ shortId, lang }) {
   const [code, setCode] = useState('');
@@ -347,6 +348,15 @@ function FileViewInner() {
               <Button variant="outline" size="sm" onClick={copyUrl} className="gap-1.5">
                 <FontAwesomeIcon icon={faCopy} className="h-3.5 w-3.5" />{t('fileView.copyUrl')}
               </Button>
+              <QrCodePopover
+                url={`${window.location.origin}/f/${shortId}/raw`}
+                filename={`${file.originalName.replace(/\.[^.]+$/, '')}-qr`}
+                trigger={
+                  <Button variant="outline" size="sm" className="w-8 px-0" aria-label={t('qr.show')} title={t('qr.show')}>
+                    <FontAwesomeIcon icon={faQrcode} className="h-3.5 w-3.5" />
+                  </Button>
+                }
+              />
               {user && (
                 <ShareLinkDialog shortId={shortId}>
                   <Button variant="outline" size="sm" className="gap-1.5">
