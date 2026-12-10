@@ -592,7 +592,13 @@
     "apiKeyRegenerated": "Clave API regenerada",
     "or": "o",
     "selectAll": "Seleccionar todo",
-    "deselectAll": "Deseleccionar todo"
+    "deselectAll": "Deseleccionar todo",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "previousPage": "Ir a la página anterior",
+    "nextPage": "Ir a la página siguiente",
+    "morePages": "Más páginas",
+    "pagination": "Paginación"
   },
   "language": {
     "label": "Idioma",
