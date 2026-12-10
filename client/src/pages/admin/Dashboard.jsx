@@ -2,9 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { fmtSize, fmtDate } from '@/lib/utils';
+import { fmtSize, fmtDate, fileExt } from '@/lib/utils';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUsers, faFolderOpen, faHardDrive, faTrash } from '@fortawesome/free-solid-svg-icons';
 import {
@@ -54,7 +53,7 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-4">
-        <h1 className="text-2xl font-bold">{t('adminDashboard.title')}</h1>
+        <h1 className="text-2xl font-semibold">{t('adminDashboard.title')}</h1>
         <div className="flex gap-2">
           <Button variant="outline" asChild><Link to="/admin/users">{t('adminDashboard.users')}</Link></Button>
           <Button variant="outline" asChild><Link to="/admin/files">{t('adminDashboard.allFiles')}</Link></Button>
@@ -70,7 +69,7 @@ export default function AdminDashboard() {
               <FontAwesomeIcon icon={icon} className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{value}</div>
+              <div className="text-2xl font-semibold tabular-nums">{value}</div>
             </CardContent>
           </Card>
         ))}
@@ -102,10 +101,10 @@ export default function AdminDashboard() {
                       {f.originalName}
                     </Link>
                   </TableCell>
-                  <TableCell><Badge variant="secondary">{f.displayType}</Badge></TableCell>
-                  <TableCell className="text-muted-foreground">{fmtSize(f.size)}</TableCell>
+                  <TableCell className="font-mono text-xs text-muted-foreground">{fileExt(f.originalName) ?? '—'}</TableCell>
+                  <TableCell className="text-muted-foreground tabular-nums">{fmtSize(f.size)}</TableCell>
                   <TableCell className="text-muted-foreground">{f.uploader?.username || '—'}</TableCell>
-                  <TableCell className="text-muted-foreground">{f.views}</TableCell>
+                  <TableCell className="text-muted-foreground tabular-nums">{f.views}</TableCell>
                   <TableCell className="text-muted-foreground">{fmtDate(f.createdAt)}</TableCell>
                   <TableCell>
                     <AlertDialog>

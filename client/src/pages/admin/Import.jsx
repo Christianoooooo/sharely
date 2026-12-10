@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 function Step({ n, label, active, done }) {
   return (
     <div className="flex items-center gap-2">
-      <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+      <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 ${
         done ? 'bg-primary text-primary-foreground' :
         active ? 'bg-primary/20 text-primary border border-primary' :
         'bg-muted text-muted-foreground'
@@ -29,7 +29,7 @@ function Step({ n, label, active, done }) {
 
 function StatusBadge({ status }) {
   const { t } = useTranslation();
-  if (status === 'imported') return <Badge className="bg-green-500/15 text-green-700 border-green-200 hover:bg-green-500/15">{t('adminImport.statusImported')}</Badge>;
+  if (status === 'imported') return <Badge className="border-transparent bg-green-500/15 text-green-400 hover:bg-green-500/15">{t('adminImport.statusImported')}</Badge>;
   if (status === 'skipped') return <Badge variant="secondary">{t('adminImport.statusSkipped')}</Badge>;
   return <Badge variant="destructive">{t('adminImport.statusError')}</Badge>;
 }
@@ -126,7 +126,7 @@ export default function AdminImport() {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-2xl font-bold">{t('adminImport.title')}</h1>
+        <h1 className="text-2xl font-semibold">{t('adminImport.title')}</h1>
         <p className="text-sm text-muted-foreground mt-0.5">
           {t('adminImport.subtitle')}
         </p>
@@ -259,7 +259,7 @@ export default function AdminImport() {
                 <div className="flex items-center gap-2">
                   <FontAwesomeIcon icon={faCircleCheck} className="h-5 w-5 text-green-600" />
                   <div>
-                    <div className="text-2xl font-bold">{result.imported}</div>
+                    <div className="text-2xl font-semibold tabular-nums">{result.imported}</div>
                     <div className="text-xs text-muted-foreground">{t('adminImport.statImported')}</div>
                   </div>
                 </div>
@@ -270,7 +270,7 @@ export default function AdminImport() {
                 <div className="flex items-center gap-2">
                   <FontAwesomeIcon icon={faForwardStep} className="h-5 w-5 text-muted-foreground" />
                   <div>
-                    <div className="text-2xl font-bold">{result.skipped}</div>
+                    <div className="text-2xl font-semibold tabular-nums">{result.skipped}</div>
                     <div className="text-xs text-muted-foreground">{t('adminImport.statSkipped')}</div>
                   </div>
                 </div>
@@ -281,7 +281,7 @@ export default function AdminImport() {
                 <div className="flex items-center gap-2">
                   <FontAwesomeIcon icon={faCircleExclamation} className="h-5 w-5 text-destructive" />
                   <div>
-                    <div className="text-2xl font-bold">{result.errors}</div>
+                    <div className="text-2xl font-semibold tabular-nums">{result.errors}</div>
                     <div className="text-xs text-muted-foreground">{t('adminImport.statErrors')}</div>
                   </div>
                 </div>
