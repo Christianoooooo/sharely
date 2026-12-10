@@ -58,12 +58,15 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
-  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
 import { fmtSize, fmtDate, fileExt } from '@/lib/utils';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faDownload, faTrash, faCopy, faArrowUpRightFromSquare, faEye, faCalendar, faLink, faFolderPlus, faTag, faXmark, faAlignLeft, faHourglass } from '@fortawesome/free-solid-svg-icons';
+import { faDownload, faTrash, faCopy, faArrowUpRightFromSquare, faEye, faCalendar, faLink, faFolderPlus, faTag, faXmark, faAlignLeft, faHourglass, faEllipsisVertical } from '@fortawesome/free-solid-svg-icons';
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { DateTimePicker } from '@/components/ui/date-time-picker';
@@ -183,6 +186,7 @@ function FileViewInner() {
   const [expiresAt, setExpiresAt] = useState(null);
   const [maxDownloads, setMaxDownloads] = useState('');
   const [savingLifecycle, setSavingLifecycle] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   useEffect(() => {
     fetch(`/api/file/${shortId}`)
@@ -342,11 +346,6 @@ function FileViewInner() {
               <Button variant="outline" size="sm" onClick={copyUrl} className="gap-1.5">
                 <FontAwesomeIcon icon={faCopy} className="h-3.5 w-3.5" />{t('fileView.copyUrl')}
               </Button>
-              <Button variant="outline" size="sm" asChild className="gap-1.5">
-                <a href={`/f/${shortId}/raw`} target="_blank" rel="noreferrer">
-                  <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="h-3.5 w-3.5" />{t('fileView.raw')}
-                </a>
-              </Button>
               {user && (
                 <ShareLinkDialog shortId={shortId}>
                   <Button variant="outline" size="sm" className="gap-1.5">
@@ -354,20 +353,43 @@ function FileViewInner() {
                   </Button>
                 </ShareLinkDialog>
               )}
-              {user && (
-                <AddToCollectionDialog shortId={shortId}>
-                  <Button variant="outline" size="sm" className="gap-1.5">
-                    <FontAwesomeIcon icon={faFolderPlus} className="h-3.5 w-3.5" />{t('fileView.addToCollection')}
-                  </Button>
-                </AddToCollectionDialog>
+              {user ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" size="sm" className="w-8 px-0" aria-label={t('fileView.moreActions')} title={t('fileView.moreActions')}>
+                      <FontAwesomeIcon icon={faEllipsisVertical} className="h-3.5 w-3.5" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-52">
+                    <DropdownMenuItem asChild>
+                      <a href={`/f/${shortId}/raw`} target="_blank" rel="noreferrer">
+                        <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="h-4 w-4" />{t('fileView.raw')}
+                      </a>
+                    </DropdownMenuItem>
+                    <AddToCollectionDialog shortId={shortId}>
+                      <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                        <FontAwesomeIcon icon={faFolderPlus} className="h-4 w-4" />{t('fileView.addToCollection')}
+                      </DropdownMenuItem>
+                    </AddToCollectionDialog>
+                    {canDelete && (
+                      <>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onSelect={() => setConfirmDelete(true)} className="text-destructive focus:text-destructive">
+                          <FontAwesomeIcon icon={faTrash} className="h-4 w-4" />{t('fileView.delete')}
+                        </DropdownMenuItem>
+                      </>
+                    )}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Button variant="outline" size="sm" asChild className="gap-1.5">
+                  <a href={`/f/${shortId}/raw`} target="_blank" rel="noreferrer">
+                    <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="h-3.5 w-3.5" />{t('fileView.raw')}
+                  </a>
+                </Button>
               )}
               {canDelete && (
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button variant="outline" size="sm" className="gap-1.5 text-destructive hover:text-destructive">
-                      <FontAwesomeIcon icon={faTrash} className="h-3.5 w-3.5" />{t('fileView.delete')}
-                    </Button>
-                  </AlertDialogTrigger>
+                <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
                   <AlertDialogContent>
                     <AlertDialogHeader>
                       <AlertDialogTitle>{t('fileView.deleteTitle')}</AlertDialogTitle>
