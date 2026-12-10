@@ -9,7 +9,7 @@ export function PublicLayout({ maxWidth, children }) {
     <div className="min-h-screen flex flex-col">
       <header className="border-b">
         <div className={`${maxWidth} mx-auto w-full px-4 flex h-14 items-center justify-between`}>
-          <Link to="/" className="font-bold text-primary text-sm tracking-widest uppercase">sharely</Link>
+          <Link to="/" className="font-semibold text-foreground tracking-tight">sharely</Link>
           <LanguageSelector />
         </div>
       </header>
