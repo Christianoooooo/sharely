@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LanguageSelector } from '@/components/LanguageSelector';
 
-export function PublicLayout({ maxWidth, children }) {
+export function PublicLayout({ maxWidth, centered = false, children }) {
   const { t } = useTranslation();
 
   return (
@@ -13,7 +13,7 @@ export function PublicLayout({ maxWidth, children }) {
           <LanguageSelector />
         </div>
       </header>
-      <main className={`${maxWidth} mx-auto w-full px-4 py-6 flex-1`}>
+      <main className={`${maxWidth} mx-auto w-full px-4 py-6 flex-1${centered ? ' flex items-center justify-center' : ''}`}>
         {children}
       </main>
       <footer className="border-t py-4 text-xs text-muted-foreground">
