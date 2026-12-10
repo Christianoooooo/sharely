@@ -33,7 +33,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
-import { fmtSize } from '@/lib/utils';
+import { fmtSize, fileExt } from '@/lib/utils';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUpload, faMagnifyingGlass, faXmark, faImage, faVideo, faMusic, faFileLines, faCode, faFile, faLink, faDownload, faArrowUpRightFromSquare, faTrash, faEllipsisVertical, faCheckSquare, faTag, faFolderPlus, faMinus, faArrowRight, faPlus } from '@fortawesome/free-solid-svg-icons';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -69,10 +69,6 @@ const TYPE_ICONS = {
   text: faFileLines,
   file: faFile,
 };
-
-function fileExt(name) {
-  return name.includes('.') ? name.split('.').pop().toUpperCase().slice(0, 4) : null;
-}
 
 function FileMeta({ file }) {
   const ext = fileExt(file.originalName);

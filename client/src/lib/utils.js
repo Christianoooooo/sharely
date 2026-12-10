@@ -12,6 +12,10 @@ export function fmtSize(bytes) {
   return `${(bytes / 1024 / 1024 / 1024).toFixed(2)} GB`;
 }
 
+export function fileExt(name) {
+  return name?.includes('.') ? name.split('.').pop().toUpperCase().slice(0, 4) : null;
+}
+
 export function fmtDate(iso) {
   return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }

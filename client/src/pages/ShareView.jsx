@@ -10,7 +10,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faDownload, faLock, faHourglass, faCircleXmark, faEye,
 } from '@fortawesome/free-solid-svg-icons';
-import { fmtSize, fmtDate } from '@/lib/utils';
+import { fmtSize, fmtDate, fileExt } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { Layout } from '@/components/Layout';
 
@@ -68,8 +68,8 @@ function ShareViewInner() {
   if (status === 'error') {
     return (
       <div className="flex flex-col items-center gap-4 py-24">
-        <FontAwesomeIcon icon={faCircleXmark} className="h-12 w-12 text-destructive opacity-60" />
-        <p className="text-xl font-semibold">{errorMsg}</p>
+        <FontAwesomeIcon icon={faCircleXmark} className="h-10 w-10 text-muted-foreground opacity-60" />
+        <p className="text-lg font-medium">{errorMsg}</p>
         <Button asChild variant="outline"><Link to="/auth/login">{t('shareView.goToLogin')}</Link></Button>
       </div>
     );
@@ -80,11 +80,13 @@ function ShareViewInner() {
       <div className="flex justify-center py-16">
         <Card className="w-full max-w-sm">
           <CardContent className="pt-6 space-y-4">
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <FontAwesomeIcon icon={faLock} className="h-4 w-4" />
-              <span className="font-medium">{t('shareView.passwordRequired')}</span>
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <FontAwesomeIcon icon={faLock} className="h-4 w-4 text-muted-foreground" />
+                <span className="font-medium">{t('shareView.passwordRequired')}</span>
+              </div>
+              <p className="text-sm text-muted-foreground truncate">{meta?.file?.originalName}</p>
             </div>
-            <p className="text-sm text-muted-foreground">{meta?.file?.originalName}</p>
             <form onSubmit={handleVerify} className="space-y-3">
               <div className="space-y-1">
                 <Label htmlFor="pw">{t('shareView.passwordLabel')}</Label>
@@ -120,18 +122,22 @@ function ShareViewInner() {
               <h1 className="font-semibold text-lg truncate" title={file?.originalName}>
                 {file?.originalName}
               </h1>
-              <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-muted-foreground">
-                {file?.size != null && <span>{fmtSize(file.size)}</span>}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 text-sm text-muted-foreground">
+                {file?.size != null && (
+                  <span className="font-mono text-xs tabular-nums">
+                    {fileExt(file.originalName) && `${fileExt(file.originalName)} · `}{fmtSize(file.size)}
+                  </span>
+                )}
                 {meta?.expiresAt && (
-                  <span className="flex items-center gap-1">
+                  <span className="flex items-center gap-1.5">
                     <FontAwesomeIcon icon={faHourglass} className="h-3.5 w-3.5" />
                     {t('shareView.expiresAt', { date: fmtDate(meta.expiresAt) })}
                   </span>
                 )}
                 {meta?.downloadLimit !== -1 && (
-                  <Badge variant="secondary">
+                  <span className="tabular-nums">
                     {t('shareView.downloads', { count: meta.downloadCount, limit: meta.downloadLimit })}
-                  </Badge>
+                  </span>
                 )}
                 {meta?.label && <Badge variant="outline">{meta.label}</Badge>}
               </div>
@@ -160,7 +166,7 @@ function ShareViewInner() {
       {isInline && (
         <Card className="overflow-hidden">
           {/^image\//.test(file.mimeType) && (
-            <div className="flex items-center justify-center p-4 min-h-[40vh]">
+            <div className="flex items-center justify-center p-4 sm:min-h-[40vh]">
               <img
                 src={`/s/${token}/raw`}
                 alt={file.originalName}
