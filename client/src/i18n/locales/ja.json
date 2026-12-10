@@ -455,7 +455,14 @@
     "action_forgot_password": "パスワード忘れ",
     "action_reset_password": "パスワードリセット",
     "action_verify_email": "メール確認",
-    "action_change_email": "メール変更"
+    "action_change_email": "メール変更",
+    "action_paste_create": "ペースト作成",
+    "action_paste_edit": "ペースト編集",
+    "action_paste_delete": "ペースト削除",
+    "group_activity": "アクティビティ",
+    "group_account": "アカウントとセキュリティ",
+    "group_admin": "管理",
+    "group_delete": "削除"
   },
   "adminImport": {
     "title": "XBackBoneから移行",

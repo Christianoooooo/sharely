@@ -607,6 +607,13 @@
     "action_reset_password": "Reset password",
     "action_verify_email": "Verify email",
     "action_change_email": "Change email",
+    "action_paste_create": "Create paste",
+    "action_paste_edit": "Edit paste",
+    "action_paste_delete": "Delete paste",
+    "group_activity": "Activity",
+    "group_account": "Account & security",
+    "group_admin": "Administration",
+    "group_delete": "Deletions",
     "exportCsv": "Export CSV",
     "exporting": "Exporting..."
   },

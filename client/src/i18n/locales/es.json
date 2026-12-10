@@ -455,7 +455,14 @@
     "action_forgot_password": "Contraseña olvidada",
     "action_reset_password": "Restablecer contraseña",
     "action_verify_email": "Verificar correo",
-    "action_change_email": "Cambiar correo"
+    "action_change_email": "Cambiar correo",
+    "action_paste_create": "Crear paste",
+    "action_paste_edit": "Editar paste",
+    "action_paste_delete": "Eliminar paste",
+    "group_activity": "Actividad",
+    "group_account": "Cuenta y seguridad",
+    "group_admin": "Administración",
+    "group_delete": "Eliminaciones"
   },
   "adminImport": {
     "title": "Migrar desde XBackBone",
