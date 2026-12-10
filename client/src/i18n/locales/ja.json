@@ -592,7 +592,13 @@
     "apiKeyRegenerated": "APIキーを再生成しました",
     "or": "または",
     "selectAll": "すべて選択",
-    "deselectAll": "選択解除"
+    "deselectAll": "選択解除",
+    "previous": "前へ",
+    "next": "次へ",
+    "previousPage": "前のページへ",
+    "nextPage": "次のページへ",
+    "morePages": "その他のページ",
+    "pagination": "ページ送り"
   },
   "language": {
     "label": "言語",

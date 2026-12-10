@@ -745,7 +745,13 @@
     "apiKeyRegenerated": "API key regenerated",
     "or": "or",
     "selectAll": "Select all",
-    "deselectAll": "Deselect all"
+    "deselectAll": "Deselect all",
+    "previous": "Previous",
+    "next": "Next",
+    "previousPage": "Go to previous page",
+    "nextPage": "Go to next page",
+    "morePages": "More pages",
+    "pagination": "Pagination"
   },
   "language": {
     "label": "Language",

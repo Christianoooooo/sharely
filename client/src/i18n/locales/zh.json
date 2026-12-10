@@ -592,7 +592,13 @@
     "apiKeyRegenerated": "API 密钥已重新生成",
     "or": "或",
     "selectAll": "全选",
-    "deselectAll": "取消全选"
+    "deselectAll": "取消全选",
+    "previous": "上一页",
+    "next": "下一页",
+    "previousPage": "转到上一页",
+    "nextPage": "转到下一页",
+    "morePages": "更多页面",
+    "pagination": "分页"
   },
   "language": {
     "label": "语言",

@@ -745,7 +745,13 @@
     "apiKeyRegenerated": "API-Schlüssel neu generiert",
     "or": "oder",
     "selectAll": "Alle auswählen",
-    "deselectAll": "Auswahl aufheben"
+    "deselectAll": "Auswahl aufheben",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "previousPage": "Zur vorherigen Seite",
+    "nextPage": "Zur nächsten Seite",
+    "morePages": "Weitere Seiten",
+    "pagination": "Seitennavigation"
   },
   "language": {
     "label": "Sprache",

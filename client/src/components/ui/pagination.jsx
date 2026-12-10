@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useTranslation } from "react-i18next"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faChevronLeft, faChevronRight, faEllipsis } from '@fortawesome/free-solid-svg-icons'
 
@@ -6,10 +7,11 @@ import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
 function Pagination({ className, ...props }) {
+  const { t } = useTranslation()
   return (
     <nav
       role="navigation"
-      aria-label="pagination"
+      aria-label={t("common.pagination")}
       className={cn("mx-auto flex w-full justify-center", className)}
       {...props}
     />
@@ -48,35 +50,38 @@ function PaginationLink({ className, isActive, disabled, size = "icon", ...props
   )
 }
 
-function PaginationPrevious({ className, text = "Previous", ...props }) {
+function PaginationPrevious({ className, text, ...props }) {
+  const { t } = useTranslation()
   return (
     <PaginationLink
-      aria-label="Go to previous page"
+      aria-label={t("common.previousPage")}
       size="default"
       className={cn("gap-1 pl-2.5", className)}
       {...props}
     >
       <FontAwesomeIcon icon={faChevronLeft} />
-      <span className="hidden sm:block">{text}</span>
+      <span className="hidden sm:block">{text ?? t("common.previous")}</span>
     </PaginationLink>
   )
 }
 
-function PaginationNext({ className, text = "Next", ...props }) {
+function PaginationNext({ className, text, ...props }) {
+  const { t } = useTranslation()
   return (
     <PaginationLink
-      aria-label="Go to next page"
+      aria-label={t("common.nextPage")}
       size="default"
       className={cn("gap-1 pr-2.5", className)}
       {...props}
     >
-      <span className="hidden sm:block">{text}</span>
+      <span className="hidden sm:block">{text ?? t("common.next")}</span>
       <FontAwesomeIcon icon={faChevronRight} />
     </PaginationLink>
   )
 }
 
 function PaginationEllipsis({ className, ...props }) {
+  const { t } = useTranslation()
   return (
     <span
       aria-hidden
@@ -84,7 +89,7 @@ function PaginationEllipsis({ className, ...props }) {
       {...props}
     >
       <FontAwesomeIcon icon={faEllipsis} className="h-4 w-4" />
-      <span className="sr-only">More pages</span>
+      <span className="sr-only">{t("common.morePages")}</span>
     </span>
   )
 }
