@@ -79,25 +79,25 @@
 @layer base {
   /* Dark theme as the only theme */
   :root {
-    --background: 222 47% 5%;
-    --foreground: 210 40% 96%;
-    --card: 222 47% 8%;
-    --card-foreground: 210 40% 96%;
-    --popover: 222 47% 8%;
-    --popover-foreground: 210 40% 96%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 222 47% 5%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 96%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 58%;
-    --accent: 217 33% 17%;
-    --accent-foreground: 210 40% 96%;
+    --background: 220 6% 7%;
+    --foreground: 220 10% 93%;
+    --card: 220 6% 9.5%;
+    --card-foreground: 220 10% 93%;
+    --popover: 220 6% 10%;
+    --popover-foreground: 220 10% 93%;
+    --primary: 213 72% 62%;
+    --primary-foreground: 220 6% 7%;
+    --secondary: 220 5% 15%;
+    --secondary-foreground: 220 10% 93%;
+    --muted: 220 5% 15%;
+    --muted-foreground: 220 5% 62%;
+    --accent: 220 5% 15%;
+    --accent-foreground: 220 10% 93%;
     --destructive: 0 63% 45%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 217 91% 60%;
+    --destructive-foreground: 220 10% 98%;
+    --border: 220 5% 17%;
+    --input: 220 5% 17%;
+    --ring: 213 72% 62%;
     --radius: 0.5rem;
   }
 
