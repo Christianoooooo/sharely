@@ -274,7 +274,7 @@ function PasteCard({ paste, onChanged }) {
                 </Badge>
               )}
               {paste.expiresAt && (
-                <Badge variant={paste.expired ? 'destructive' : 'outline-solid'} className="gap-1">
+                <Badge variant={paste.expired ? 'destructive' : 'outline'} className="gap-1">
                   <FontAwesomeIcon icon={faHourglass} className="h-2.5 w-2.5" />
                   {paste.expired ? t('shareLink.expired') : fmtDate(paste.expiresAt)}
                 </Badge>
@@ -337,7 +337,7 @@ export default function Pastes() {
     <div className="max-w-3xl mx-auto space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">{t('pastes.title')}</h1>
+          <h1 className="text-2xl font-semibold">{t('pastes.title')}</h1>
           <p className="text-sm text-muted-foreground">{t('pastes.subtitle')}</p>
         </div>
         <CreatePasteDialog onCreated={load} />

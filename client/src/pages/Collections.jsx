@@ -262,7 +262,7 @@ function CollectionCard({ coll, onDelete, onUpdate }) {
                 </Badge>
               )}
               {coll.expiresAt && (
-                <Badge variant={coll.expired ? 'destructive' : 'outline-solid'} className="gap-1">
+                <Badge variant={coll.expired ? 'destructive' : 'outline'} className="gap-1">
                   <FontAwesomeIcon icon={faHourglass} className="h-2.5 w-2.5" />
                   {coll.expired ? t('shareLink.expired') : fmtDate(coll.expiresAt)}
                 </Badge>
@@ -337,7 +337,7 @@ export default function Collections() {
     <div className="max-w-3xl mx-auto space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">{t('collections.title')}</h1>
+          <h1 className="text-2xl font-semibold">{t('collections.title')}</h1>
           <p className="text-sm text-muted-foreground">{t('collections.subtitle')}</p>
         </div>
         <CreateCollectionDialog onCreated={handleCreated} />
