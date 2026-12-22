@@ -46,7 +46,7 @@ export default function PrivacyPolicy() {
         </div>
 
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold">{t('privacy.title')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold">{t('privacy.title')}</h1>
           <p className="text-sm text-muted-foreground">
             {t('privacy.lastUpdated', {
               date: new Date(LAST_UPDATED).toLocaleDateString(i18n.language, { dateStyle: 'long', timeZone: 'UTC' }),

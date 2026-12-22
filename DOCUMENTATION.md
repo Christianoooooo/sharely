@@ -1081,7 +1081,7 @@ Alle E-Mails werden in der Sprache des Nutzers gesendet (8 Sprachen). Templates 
 | `/admin/users` | Users.jsx | **Admin** |
 | `/admin/files` | Files.jsx | **Admin** |
 | `/admin/audit-log` | AuditLog.jsx | **Admin** |
-| `/admin/site-settings` | SiteSettings.jsx | **Admin** |
+| `/admin/settings` | SiteSettings.jsx | **Admin** |
 | `/admin/import` | Import.jsx | **Admin** |
 | `/privacy` | PrivacyPolicy.jsx | Nein |
 | `/terms` | TermsOfService.jsx | Nein |
@@ -1138,7 +1138,7 @@ Das Admin-Dashboard (`/admin/*`) ist nur für Nutzer mit `role: 'admin'` zugäng
 - Filter nach Nutzername und Aktion
 - CSV-Export für regulatorische Zwecke
 
-### Site-Einstellungen (`/admin/site-settings`)
+### Site-Einstellungen (`/admin/settings`)
 
 - Betreiber-Informationen (Name, Adresse, E-Mail, Hoster)
 - Cloudflare Analytics aktivieren

@@ -1076,7 +1076,7 @@ Translation files: `client/src/i18n/locales/{code}.json`
 | `/admin/users` | Users.jsx | **Admin** |
 | `/admin/files` | Files.jsx | **Admin** |
 | `/admin/audit-log` | AuditLog.jsx | **Admin** |
-| `/admin/site-settings` | SiteSettings.jsx | **Admin** |
+| `/admin/settings` | SiteSettings.jsx | **Admin** |
 | `/admin/import` | Import.jsx | **Admin** |
 | `/privacy` | PrivacyPolicy.jsx | No |
 | `/terms` | TermsOfService.jsx | No |
@@ -1133,7 +1133,7 @@ The admin dashboard (`/admin/*`) is accessible only to users with `role: 'admin'
 - Filter by username and action
 - CSV export for regulatory purposes
 
-### Site Settings (`/admin/site-settings`)
+### Site Settings (`/admin/settings`)
 
 - Operator information (name, address, email, hosting provider)
 - Enable Cloudflare Analytics

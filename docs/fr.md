@@ -1076,7 +1076,7 @@ Fichiers de traduction : `client/src/i18n/locales/{code}.json`
 | `/admin/users` | Users.jsx | **Admin** |
 | `/admin/files` | Files.jsx | **Admin** |
 | `/admin/audit-log` | AuditLog.jsx | **Admin** |
-| `/admin/site-settings` | SiteSettings.jsx | **Admin** |
+| `/admin/settings` | SiteSettings.jsx | **Admin** |
 | `/admin/import` | Import.jsx | **Admin** |
 | `/privacy` | PrivacyPolicy.jsx | Non |
 | `/terms` | TermsOfService.jsx | Non |
@@ -1133,7 +1133,7 @@ Le tableau de bord administrateur (`/admin/*`) est accessible uniquement aux uti
 - Filtrer par nom d'utilisateur et action
 - Export CSV à des fins réglementaires
 
-### Paramètres du site (`/admin/site-settings`)
+### Paramètres du site (`/admin/settings`)
 
 - Informations de l'opérateur (nom, adresse, e-mail, hébergeur)
 - Activer Cloudflare Analytics
