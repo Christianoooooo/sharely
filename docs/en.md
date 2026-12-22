@@ -470,6 +470,8 @@ Singleton document (`_id: 'singleton'`):
   operatorName:        String
   operatorAddress:     String
   operatorEmail:       String
+  hosterName:          String
+  hosterLocation:      String
   cloudflareAnalytics: Boolean
   fileRetentionDays:   Number (0 = disabled)
   encryptionAtRest:    Boolean
@@ -693,6 +695,8 @@ GET /api/site-settings
   "operatorName": "Musterfirma GmbH",
   "operatorAddress": "Musterstr. 1, 12345 Musterstadt",
   "operatorEmail": "datenschutz@example.com",
+  "hosterName": "Hetzner Online GmbH",
+  "hosterLocation": "Deutschland",
   "cloudflareAnalytics": false,
   "fileRetentionDays": 365,
   "encryptionAtRest": false,
@@ -1131,7 +1135,7 @@ The admin dashboard (`/admin/*`) is accessible only to users with `role: 'admin'
 
 ### Site Settings (`/admin/site-settings`)
 
-- Operator information (name, address, email)
+- Operator information (name, address, email, hosting provider)
 - Enable Cloudflare Analytics
 - File retention period
 - Session duration

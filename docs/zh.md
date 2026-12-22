@@ -470,6 +470,8 @@ shortId = randomBytes(12).hex()   // 24 hex chars; older IDs keep their 8-char f
   operatorName:        String
   operatorAddress:     String
   operatorEmail:       String
+  hosterName:          String
+  hosterLocation:      String
   cloudflareAnalytics: Boolean
   fileRetentionDays:   Number（0 = 禁用）
   encryptionAtRest:    Boolean
@@ -693,6 +695,8 @@ GET /api/site-settings
   "operatorName": "Musterfirma GmbH",
   "operatorAddress": "Musterstr. 1, 12345 Musterstadt",
   "operatorEmail": "datenschutz@example.com",
+  "hosterName": "Hetzner Online GmbH",
+  "hosterLocation": "Deutschland",
   "cloudflareAnalytics": false,
   "fileRetentionDays": 365,
   "encryptionAtRest": false,
@@ -1131,7 +1135,7 @@ docker exec -it <container> npm run migrate:thumbnails
 
 ### 站点设置（`/admin/site-settings`）
 
-- 运营者信息（名称、地址、邮箱）
+- 运营者信息（名称、地址、邮箱、托管服务商）
 - 启用 Cloudflare Analytics
 - 文件保留时长
 - 会话时长

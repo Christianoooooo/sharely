@@ -587,6 +587,8 @@ router.get('/site-settings', async (req, res) => {
     operatorName: s.operatorName,
     operatorAddress: s.operatorAddress,
     operatorEmail: s.operatorEmail,
+    hosterName: s.hosterName,
+    hosterLocation: s.hosterLocation,
     cloudflareAnalytics: s.cloudflareAnalytics,
     fileRetentionDays: s.fileRetentionDays,
     encryptionAtRest: s.encryptionAtRest,
@@ -602,6 +604,8 @@ router.get('/admin/site-settings', requireAdmin, async (req, res) => {
     operatorName: s.operatorName,
     operatorAddress: s.operatorAddress,
     operatorEmail: s.operatorEmail,
+    hosterName: s.hosterName,
+    hosterLocation: s.hosterLocation,
     cloudflareAnalytics: s.cloudflareAnalytics,
     fileRetentionDays: s.fileRetentionDays,
     encryptionAtRest: s.encryptionAtRest,
@@ -612,7 +616,7 @@ router.get('/admin/site-settings', requireAdmin, async (req, res) => {
 });
 
 router.patch('/admin/site-settings', requireAdmin, async (req, res) => {
-  const { operatorName, operatorAddress, operatorEmail, cloudflareAnalytics, fileRetentionDays, encryptionAtRest, sessionDurationDays, defaultStorageQuota, stripMetadata: stripMetadataSetting } = req.body;
+  const { operatorName, operatorAddress, operatorEmail, hosterName, hosterLocation, cloudflareAnalytics, fileRetentionDays, encryptionAtRest, sessionDurationDays, defaultStorageQuota, stripMetadata: stripMetadataSetting } = req.body;
   const s = await SiteSettings.get();
   if (typeof operatorName === 'string') s.operatorName = operatorName.trim();
   if (typeof operatorAddress === 'string') s.operatorAddress = operatorAddress.trim();
@@ -623,6 +627,8 @@ router.patch('/admin/site-settings', requireAdmin, async (req, res) => {
     }
     s.operatorEmail = trimmed;
   }
+  if (typeof hosterName === 'string') s.hosterName = hosterName.trim();
+  if (typeof hosterLocation === 'string') s.hosterLocation = hosterLocation.trim();
   if (typeof cloudflareAnalytics === 'boolean') s.cloudflareAnalytics = cloudflareAnalytics;
   if (typeof fileRetentionDays === 'number' && fileRetentionDays >= 0) s.fileRetentionDays = Math.floor(fileRetentionDays);
   if (typeof encryptionAtRest === 'boolean') s.encryptionAtRest = encryptionAtRest;
@@ -634,6 +640,8 @@ router.patch('/admin/site-settings', requireAdmin, async (req, res) => {
     operatorName: s.operatorName,
     operatorAddress: s.operatorAddress,
     operatorEmail: s.operatorEmail,
+    hosterName: s.hosterName,
+    hosterLocation: s.hosterLocation,
     cloudflareAnalytics: s.cloudflareAnalytics,
     fileRetentionDays: s.fileRetentionDays,
     encryptionAtRest: s.encryptionAtRest,

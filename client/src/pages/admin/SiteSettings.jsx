@@ -23,6 +23,8 @@ export default function AdminSiteSettings() {
     operatorName: '',
     operatorAddress: '',
     operatorEmail: '',
+    hosterName: '',
+    hosterLocation: '',
     cloudflareAnalytics: false,
     fileRetentionDays: 0,
     encryptionAtRest: false,
@@ -107,6 +109,8 @@ export default function AdminSiteSettings() {
           operatorName: data.operatorName ?? '',
           operatorAddress: data.operatorAddress ?? '',
           operatorEmail: data.operatorEmail ?? '',
+          hosterName: data.hosterName ?? '',
+          hosterLocation: data.hosterLocation ?? '',
           cloudflareAnalytics: data.cloudflareAnalytics ?? false,
           fileRetentionDays: data.fileRetentionDays ?? 0,
           encryptionAtRest: data.encryptionAtRest ?? false,
@@ -319,6 +323,25 @@ export default function AdminSiteSettings() {
                 value={form.operatorEmail}
                 onChange={(e) => setForm((p) => ({ ...p, operatorEmail: e.target.value }))}
                 placeholder={t('adminSiteSettings.placeholderEmail')}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="hosterName">{t('adminSiteSettings.hosterName')}</Label>
+              <Input
+                id="hosterName"
+                value={form.hosterName}
+                onChange={(e) => setForm((p) => ({ ...p, hosterName: e.target.value }))}
+                placeholder={t('adminSiteSettings.placeholderHoster')}
+              />
+              <p className="text-xs text-muted-foreground">{t('adminSiteSettings.hosterHint')}</p>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="hosterLocation">{t('adminSiteSettings.hosterLocation')}</Label>
+              <Input
+                id="hosterLocation"
+                value={form.hosterLocation}
+                onChange={(e) => setForm((p) => ({ ...p, hosterLocation: e.target.value }))}
+                placeholder={t('adminSiteSettings.placeholderHosterLocation')}
               />
             </div>
             <Button type="submit" disabled={saving}>

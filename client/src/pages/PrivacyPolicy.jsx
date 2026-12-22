@@ -175,43 +175,55 @@ export default function PrivacyPolicy() {
 
         <Section title={t('privacy.s5bTitle')}>
           <p>{t('privacy.s5bIntro')}</p>
-          {ops?.cloudflareAnalytics ? (
-            <table className="w-full mt-3 text-sm border rounded-md overflow-hidden">
-              <thead className="bg-muted">
-                <tr>
-                  <Th>{t('privacy.s5bColProcessor')}</Th>
-                  <Th>{t('privacy.s5bColPurpose')}</Th>
-                  <Th>{t('privacy.s5bColLocation')}</Th>
-                  <Th>{t('privacy.s5bColSafeguard')}</Th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <Td>Cloudflare, Inc.</Td>
-                  <Td>{t('privacy.s5bCloudflarePurpose')}</Td>
-                  <Td>USA / Global</Td>
-                  <Td>
-                    <a
-                      href="https://www.cloudflare.com/privacypolicy/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-2 hover:text-foreground"
-                    >
-                      {t('privacy.s5bPrivacyPolicy')}
-                    </a>
-                    {' · '}
-                    <a
-                      href="https://www.cloudflare.com/cloudflare_customer_DPAv3-German.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-2 hover:text-foreground"
-                    >
-                      AVV (PDF)
-                    </a>
-                  </Td>
-                </tr>
-              </tbody>
-            </table>
+          {ops?.hosterName || ops?.cloudflareAnalytics ? (
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-sm border rounded-md overflow-hidden">
+                <thead className="bg-muted">
+                  <tr>
+                    <Th>{t('privacy.s5bColProcessor')}</Th>
+                    <Th>{t('privacy.s5bColPurpose')}</Th>
+                    <Th>{t('privacy.s5bColLocation')}</Th>
+                    <Th>{t('privacy.s5bColSafeguard')}</Th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ops.hosterName && (
+                    <tr>
+                      <Td>{ops.hosterName}</Td>
+                      <Td>{t('privacy.s5bHosterPurpose')}</Td>
+                      <Td>{ops.hosterLocation || '–'}</Td>
+                      <Td>{t('privacy.s5bHosterSafeguard')}</Td>
+                    </tr>
+                  )}
+                  {ops.cloudflareAnalytics && (
+                    <tr>
+                      <Td>Cloudflare, Inc.</Td>
+                      <Td>{t('privacy.s5bCloudflarePurpose')}</Td>
+                      <Td>USA / Global</Td>
+                      <Td>
+                        <a
+                          href="https://www.cloudflare.com/privacypolicy/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-2 hover:text-foreground"
+                        >
+                          {t('privacy.s5bPrivacyPolicy')}
+                        </a>
+                        {' · '}
+                        <a
+                          href="https://www.cloudflare.com/cloudflare_customer_DPAv3-German.pdf"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-2 hover:text-foreground"
+                        >
+                          AVV (PDF)
+                        </a>
+                      </Td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
           ) : (
             <p className="mt-2 text-sm text-muted-foreground">{t('privacy.s5bNoProcessors')}</p>
           )}

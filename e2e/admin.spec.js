@@ -27,3 +27,26 @@ test.describe('Admin – User Management', () => {
     expect(Math.abs(uBox.height - bBox.height)).toBeLessThanOrEqual(2);
   });
 });
+
+test.describe('Admin – Site Settings', () => {
+  test.afterEach(async ({ page }) => {
+    await page.request.patch('/api/admin/site-settings', { data: { hosterName: '', hosterLocation: '' } });
+  });
+
+  test('hosting provider is saved and listed in the privacy policy', async ({ page }) => {
+    await page.goto('/privacy');
+    await expect(page.getByText(/no external data processors/i)).toBeVisible();
+
+    await page.goto('/admin/settings');
+    await page.locator('#hosterName').fill('Example Hosting GmbH');
+    await page.locator('#hosterLocation').fill('Germany');
+    const saved = page.waitForResponse((r) => r.url().endsWith('/api/admin/site-settings') && r.request().method() === 'PATCH');
+    await page.locator('form', { has: page.locator('#hosterName') }).getByRole('button').click();
+    expect((await saved).ok()).toBeTruthy();
+
+    await page.goto('/privacy');
+    const row = page.getByRole('row', { name: /Example Hosting GmbH/ });
+    await expect(row).toContainText('Germany');
+    await expect(page.getByText(/no external data processors/i)).toHaveCount(0);
+  });
+});

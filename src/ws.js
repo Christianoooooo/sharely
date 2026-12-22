@@ -258,6 +258,8 @@ async function handleAction(client, { id, action, payload = {} }) {
         operatorName: s.operatorName,
         operatorAddress: s.operatorAddress,
         operatorEmail: s.operatorEmail,
+        hosterName: s.hosterName,
+        hosterLocation: s.hosterLocation,
         cloudflareAnalytics: s.cloudflareAnalytics,
         fileRetentionDays: s.fileRetentionDays,
         encryptionAtRest: s.encryptionAtRest,
@@ -566,6 +568,8 @@ async function handleAction(client, { id, action, payload = {} }) {
         operatorName: s.operatorName,
         operatorAddress: s.operatorAddress,
         operatorEmail: s.operatorEmail,
+        hosterName: s.hosterName,
+        hosterLocation: s.hosterLocation,
         cloudflareAnalytics: s.cloudflareAnalytics,
         fileRetentionDays: s.fileRetentionDays,
         encryptionAtRest: s.encryptionAtRest,
@@ -576,7 +580,7 @@ async function handleAction(client, { id, action, payload = {} }) {
     case 'admin:settings:update': {
       if (!isAdmin) return err('Admin access required', 403);
       const {
-        operatorName, operatorAddress, operatorEmail,
+        operatorName, operatorAddress, operatorEmail, hosterName, hosterLocation,
         cloudflareAnalytics, fileRetentionDays, encryptionAtRest, sessionDurationDays,
       } = payload;
       const s = await SiteSettings.get();
@@ -589,6 +593,8 @@ async function handleAction(client, { id, action, payload = {} }) {
         }
         s.operatorEmail = trimmed;
       }
+      if (typeof hosterName === 'string') s.hosterName = hosterName.trim();
+      if (typeof hosterLocation === 'string') s.hosterLocation = hosterLocation.trim();
       if (typeof cloudflareAnalytics === 'boolean') s.cloudflareAnalytics = cloudflareAnalytics;
       if (typeof fileRetentionDays === 'number' && fileRetentionDays >= 0) {
         s.fileRetentionDays = Math.floor(fileRetentionDays);
@@ -602,6 +608,8 @@ async function handleAction(client, { id, action, payload = {} }) {
         operatorName: s.operatorName,
         operatorAddress: s.operatorAddress,
         operatorEmail: s.operatorEmail,
+        hosterName: s.hosterName,
+        hosterLocation: s.hosterLocation,
         cloudflareAnalytics: s.cloudflareAnalytics,
         fileRetentionDays: s.fileRetentionDays,
         encryptionAtRest: s.encryptionAtRest,
