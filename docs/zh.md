@@ -342,6 +342,8 @@ sharely/
 
 ### 自动更新
 
+> ⚠️ **从 v1.4.0 或更早版本升级？** MongoDB 已从 7 升级到 9，而 MongoDB 9 无法打开版本 7 的数据。运行 `docker compose up -d` 之前，请先阅读 [Upgrading to MongoDB 9](../README.md#upgrading-to-mongodb-9)（英文）。
+
 管理面板（**管理员 → 站点设置 → 版本与更新**）始终显示已安装的版本以及是否有可用更新。
 
 **“有可用更新”的判断依据**由 `UPDATE_CHANNEL` 控制：
@@ -349,7 +351,7 @@ sharely/
 - `release`（默认）— 将已安装版本与最新的 **GitHub release 标签**进行比较。适用于每个版本都创建 release 的情况。
 - `branch` — 将已安装的**提交**与 `UPDATE_BRANCH` 的最新提交进行比较。只要分支上有新提交即视为有可用更新，无需创建 release。已安装的版本/提交由更新程序容器上报，因此此模式需要更新程序处于运行状态。
 
-也可以选择一键安装更新。这由独立的 `updater` 容器负责——它是**唯一**能访问 Docker socket 的组件。Web 应用从不接触 socket：它只在共享卷中放置一个请求文件，随后由更新程序执行 `git pull` + `docker compose build app thumbnailer` + `docker compose up -d app thumbnailer`。
+也可以选择一键安装更新。这由独立的 `updater` 容器负责——它是**唯一**能访问 Docker socket 的组件。Web 应用从不接触 socket：它只在共享卷中放置一个请求文件，随后由更新程序执行 `git pull` + `docker compose build app thumbnailer` + `docker compose up -d --no-deps app thumbnailer`。
 
 > ⚠️ **安全提示：** 更新程序挂载了 Docker socket，相当于拥有主机的 root 权限。仅在明确接受这一权衡时才启用。即使 Web 应用被攻破，最多也只能触发从所配置分支的重新构建——无法执行任意主机命令。为此，共享的控制目录归 `root` 所有并设置了粘滞位（`1777`）：应用只能创建 `update.request` 并写入 `update.state`，但不能替换更新程序的文件，也不能将其换成符号链接。
 

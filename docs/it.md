@@ -342,6 +342,8 @@ Tutte le variabili vengono caricate da `.env` (tramite `dotenv`). Il file `.env.
 
 ### Aggiornamenti automatici
 
+> ⚠️ **Aggiornamento dalla v1.4.0 o precedente?** MongoDB è passato dalla versione 7 alla 9 e MongoDB 9 non può aprire i dati della versione 7. Leggere [Upgrading to MongoDB 9](../README.md#upgrading-to-mongodb-9) (in inglese) prima di eseguire `docker compose up -d`.
+
 Il pannello di amministrazione (**Admin → Impostazioni del sito → Versione e aggiornamenti**) mostra sempre la versione installata e se è disponibile un aggiornamento.
 
 **Su cosa si basa «aggiornamento disponibile»** lo determina `UPDATE_CHANNEL`:
@@ -349,7 +351,7 @@ Il pannello di amministrazione (**Admin → Impostazioni del sito → Versione e
 - `release` (predefinito) — la versione installata viene confrontata con l'ultimo **tag di release GitHub**. Adatto se si crea una release per ogni versione.
 - `branch` — il **commit** installato viene confrontato con la punta di `UPDATE_BRANCH`. Un aggiornamento è disponibile non appena ci sono nuovi commit sul branch — senza bisogno di una release. Versione/commit installati vengono comunicati dal container dell'updater, quindi questa modalità richiede che l'updater sia in esecuzione.
 
-Facoltativamente, un aggiornamento può essere installato con un clic. Se ne occupa un container dedicato `updater` — l'**unico** componente con accesso al socket Docker. L'app web non tocca mai il socket: deposita soltanto un file di richiesta in un volume condiviso, poi l'updater esegue `git pull` + `docker compose build app thumbnailer` + `docker compose up -d app thumbnailer`.
+Facoltativamente, un aggiornamento può essere installato con un clic. Se ne occupa un container dedicato `updater` — l'**unico** componente con accesso al socket Docker. L'app web non tocca mai il socket: deposita soltanto un file di richiesta in un volume condiviso, poi l'updater esegue `git pull` + `docker compose build app thumbnailer` + `docker compose up -d --no-deps app thumbnailer`.
 
 > ⚠️ **Nota di sicurezza:** L'updater monta il socket Docker, il che equivale ai permessi di root sull'host. Attivarlo solo se si accetta consapevolmente questo compromesso. Un'app web compromessa può al massimo avviare una ricostruzione dal branch configurato — nessun comando arbitrario sull'host. A tal fine la directory di controllo condivisa appartiene a `root` e ha lo sticky bit (`1777`): l'app può solo creare `update.request` e scrivere `update.state`, ma non può sostituire i file dell'updater né scambiarli con link simbolici.
 
