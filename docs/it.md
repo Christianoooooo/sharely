@@ -1076,7 +1076,7 @@ File di traduzione: `client/src/i18n/locales/{code}.json`
 | `/admin/users` | Users.jsx | **Admin** |
 | `/admin/files` | Files.jsx | **Admin** |
 | `/admin/audit-log` | AuditLog.jsx | **Admin** |
-| `/admin/site-settings` | SiteSettings.jsx | **Admin** |
+| `/admin/settings` | SiteSettings.jsx | **Admin** |
 | `/admin/import` | Import.jsx | **Admin** |
 | `/privacy` | PrivacyPolicy.jsx | No |
 | `/terms` | TermsOfService.jsx | No |
@@ -1133,7 +1133,7 @@ Il pannello di amministrazione (`/admin/*`) è accessibile solo agli utenti con 
 - Filtro per nome utente e azione
 - Esportazione CSV per scopi normativi
 
-### Impostazioni del sito (`/admin/site-settings`)
+### Impostazioni del sito (`/admin/settings`)
 
 - Informazioni sull'operatore (nome, indirizzo, email, provider di hosting)
 - Abilitare Cloudflare Analytics

@@ -1076,7 +1076,7 @@ docker exec -it <container> npm run migrate:thumbnails
 | `/admin/users` | Users.jsx | **管理员** |
 | `/admin/files` | Files.jsx | **管理员** |
 | `/admin/audit-log` | AuditLog.jsx | **管理员** |
-| `/admin/site-settings` | SiteSettings.jsx | **管理员** |
+| `/admin/settings` | SiteSettings.jsx | **管理员** |
 | `/admin/import` | Import.jsx | **管理员** |
 | `/privacy` | PrivacyPolicy.jsx | 否 |
 | `/terms` | TermsOfService.jsx | 否 |
@@ -1133,7 +1133,7 @@ docker exec -it <container> npm run migrate:thumbnails
 - 按用户名和操作类型筛选
 - CSV 导出（用于合规目的）
 
-### 站点设置（`/admin/site-settings`）
+### 站点设置（`/admin/settings`）
 
 - 运营者信息（名称、地址、邮箱、托管服务商）
 - 启用 Cloudflare Analytics

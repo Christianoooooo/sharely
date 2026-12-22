@@ -1076,7 +1076,7 @@ docker exec -it <container> npm run migrate:thumbnails
 | `/admin/users` | Users.jsx | **管理者** |
 | `/admin/files` | Files.jsx | **管理者** |
 | `/admin/audit-log` | AuditLog.jsx | **管理者** |
-| `/admin/site-settings` | SiteSettings.jsx | **管理者** |
+| `/admin/settings` | SiteSettings.jsx | **管理者** |
 | `/admin/import` | Import.jsx | **管理者** |
 | `/privacy` | PrivacyPolicy.jsx | 不要 |
 | `/terms` | TermsOfService.jsx | 不要 |
@@ -1133,7 +1133,7 @@ docker exec -it <container> npm run migrate:thumbnails
 - ユーザー名とアクションでフィルター
 - 規制目的のCSVエクスポート
 
-### サイト設定（`/admin/site-settings`）
+### サイト設定（`/admin/settings`）
 
 - 運営者情報（名前、住所、メール、ホスティング事業者）
 - Cloudflare Analyticsの有効化
