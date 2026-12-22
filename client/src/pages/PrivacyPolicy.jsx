@@ -76,57 +76,59 @@ export default function PrivacyPolicy() {
 
         <Section title={t('privacy.s2Title')}>
           <p>{t('privacy.s2Intro')}</p>
-          <table className="w-full mt-3 text-sm border rounded-md overflow-hidden">
-            <thead className="bg-muted">
-              <tr>
-                <Th>{t('privacy.tableData')}</Th>
-                <Th>{t('privacy.tablePurpose')}</Th>
-                <Th>{t('privacy.tableBasis')}</Th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              <tr>
-                <Td>{t('privacy.dataUsername')}</Td>
-                <Td>{t('privacy.purposeAuth')}</Td>
-                <Td>{t('privacy.basisContract')}</Td>
-              </tr>
-              <tr>
-                <Td>{t('privacy.dataPassword')}</Td>
-                <Td>{t('privacy.purposeAuth')}</Td>
-                <Td>{t('privacy.basisContract')}</Td>
-              </tr>
-              <tr>
-                <Td>{t('privacy.dataEmail')}</Td>
-                <Td>{t('privacy.purposeEmail')}</Td>
-                <Td>{t('privacy.basisContract')}</Td>
-              </tr>
-              <tr>
-                <Td>{t('privacy.dataFiles')}</Td>
-                <Td>{t('privacy.purposeService')}</Td>
-                <Td>{t('privacy.basisContract')}</Td>
-              </tr>
-              <tr>
-                <Td>{t('privacy.dataSession', { sessionDays })}</Td>
-                <Td>{t('privacy.purposeSession')}</Td>
-                <Td>{t('privacy.basisLegitimate')}</Td>
-              </tr>
-              <tr>
-                <Td>{t('privacy.dataAvatar')}</Td>
-                <Td>{t('privacy.purposeProfile')}</Td>
-                <Td>{t('privacy.basisConsent')}</Td>
-              </tr>
-              <tr>
-                <Td>{t('privacy.dataAuditLog')}</Td>
-                <Td>{t('privacy.purposeAuditLog')}</Td>
-                <Td>{t('privacy.basisLegitimate')}</Td>
-              </tr>
-              <tr>
-                <Td>{t('privacy.dataServerLog')}</Td>
-                <Td>{t('privacy.purposeServerLog')}</Td>
-                <Td>{t('privacy.basisLegitimate')}</Td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-sm border rounded-md overflow-hidden">
+              <thead className="bg-muted">
+                <tr>
+                  <Th>{t('privacy.tableData')}</Th>
+                  <Th>{t('privacy.tablePurpose')}</Th>
+                  <Th>{t('privacy.tableBasis')}</Th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                <tr>
+                  <Td>{t('privacy.dataUsername')}</Td>
+                  <Td>{t('privacy.purposeAuth')}</Td>
+                  <Td>{t('privacy.basisContract')}</Td>
+                </tr>
+                <tr>
+                  <Td>{t('privacy.dataPassword')}</Td>
+                  <Td>{t('privacy.purposeAuth')}</Td>
+                  <Td>{t('privacy.basisContract')}</Td>
+                </tr>
+                <tr>
+                  <Td>{t('privacy.dataEmail')}</Td>
+                  <Td>{t('privacy.purposeEmail')}</Td>
+                  <Td>{t('privacy.basisContract')}</Td>
+                </tr>
+                <tr>
+                  <Td>{t('privacy.dataFiles')}</Td>
+                  <Td>{t('privacy.purposeService')}</Td>
+                  <Td>{t('privacy.basisContract')}</Td>
+                </tr>
+                <tr>
+                  <Td>{t('privacy.dataSession', { sessionDays })}</Td>
+                  <Td>{t('privacy.purposeSession')}</Td>
+                  <Td>{t('privacy.basisLegitimate')}</Td>
+                </tr>
+                <tr>
+                  <Td>{t('privacy.dataAvatar')}</Td>
+                  <Td>{t('privacy.purposeProfile')}</Td>
+                  <Td>{t('privacy.basisConsent')}</Td>
+                </tr>
+                <tr>
+                  <Td>{t('privacy.dataAuditLog')}</Td>
+                  <Td>{t('privacy.purposeAuditLog')}</Td>
+                  <Td>{t('privacy.basisLegitimate')}</Td>
+                </tr>
+                <tr>
+                  <Td>{t('privacy.dataServerLog')}</Td>
+                  <Td>{t('privacy.purposeServerLog')}</Td>
+                  <Td>{t('privacy.basisLegitimate')}</Td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p className="text-sm text-muted-foreground mt-3">{t('privacy.s2NotCollected')}</p>
         </Section>
 
