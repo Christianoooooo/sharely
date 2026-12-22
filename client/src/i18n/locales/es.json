@@ -532,9 +532,9 @@
     "basisContract": "Art. 6(1)(b) – ejecución de un contrato",
     "basisLegitimate": "Art. 6(1)(f) – interés legítimo",
     "basisConsent": "Art. 6(1)(a) – consentimiento",
-    "s2NoEmail": "No recopilamos direcciones de correo electrónico, nombres reales, números de teléfono ni datos de ubicación.",
+    "s2NotCollected": "No recopilamos nombres reales, números de teléfono ni datos de ubicación.",
     "s3Title": "3. Conservación",
-    "s3Body": "Los datos de la cuenta (nombre de usuario, foto de perfil) se almacenan mientras exista tu cuenta. Puedes eliminar tu cuenta en cualquier momento en Configuración; todos los archivos asociados y datos personales se eliminarán permanentemente. Los datos de sesión expiran tras {{sessionDays}} días de inactividad.",
+    "s3Body": "Los datos de la cuenta (nombre de usuario, dirección de correo electrónico, foto de perfil) se almacenan mientras exista tu cuenta. Puedes eliminar tu cuenta en cualquier momento en Configuración; todos los archivos asociados y datos personales se eliminarán permanentemente. Los datos de sesión expiran tras {{sessionDays}} días de inactividad.",
     "s3BodyRetention": "Los archivos subidos se eliminan automáticamente después de {{days}} días, aunque tu cuenta siga activa.",
     "s3BodyNoRetention": "Los archivos subidos se conservan hasta que los elimines manualmente o elimines tu cuenta.",
     "s4Title": "4. Tus derechos",
@@ -579,7 +579,13 @@
     "version": "Sharely – compartición de archivos de código abierto · Política de privacidad",
     "dataAuditLog": "Dirección IP, tipo de acción, marca de tiempo (registro de auditoría)",
     "purposeAuditLog": "Supervisión de seguridad y prevención de abusos",
-    "s3BodyAuditLog": "Las entradas del registro de auditoría (dirección IP, acción, marca de tiempo) se eliminan automáticamente después de 90 días."
+    "s3BodyAuditLog": "Las entradas del registro de auditoría (dirección IP, acción, marca de tiempo) se eliminan automáticamente después de 90 días.",
+    "dataServerLog": "Dirección IP truncada, marca de tiempo, URL solicitada, código de estado, tamaño y tiempo de respuesta (registro del servidor)",
+    "purposeServerLog": "Funcionamiento y resolución de problemas",
+    "s3BodyServerLog": "Los registros del servidor solo contienen direcciones IP truncadas (IPv4 sin el último octeto, IPv6 solo los primeros 48 bits). No tienen un plazo de conservación fijo: las entradas más antiguas se eliminan cuando los registros alcanzan su tamaño máximo.",
+    "dataEmail": "Dirección de correo electrónico (opcional)",
+    "purposeEmail": "Verificación de la cuenta y restablecimiento de la contraseña",
+    "lastUpdated": "Última actualización: {{date}}"
   },
   "cookieBanner": {
     "text": "Este sitio utiliza Cloudflare Web Analytics (sin cookies) para entender el tráfico.",

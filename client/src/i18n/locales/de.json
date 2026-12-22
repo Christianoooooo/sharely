@@ -685,9 +685,9 @@
     "basisContract": "Art. 6 Abs. 1 lit. b DSGVO – Vertragserfüllung",
     "basisLegitimate": "Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse",
     "basisConsent": "Art. 6 Abs. 1 lit. a DSGVO – Einwilligung",
-    "s2NoEmail": "Wir erfassen keine E-Mail-Adressen, Klarnamen, Telefonnummern oder Standortdaten.",
+    "s2NotCollected": "Wir erfassen keine Klarnamen, Telefonnummern oder Standortdaten.",
     "s3Title": "3. Speicherdauer",
-    "s3Body": "Kontodaten (Benutzername, Profilbild) werden gespeichert, solange dein Konto besteht. Du kannst dein Konto jederzeit in den Einstellungen löschen; dabei werden alle zugehörigen Dateien und personenbezogenen Daten dauerhaft entfernt. Session-Daten verfallen nach {{sessionDays}} Tagen Inaktivität.",
+    "s3Body": "Kontodaten (Benutzername, E-Mail-Adresse, Profilbild) werden gespeichert, solange dein Konto besteht. Du kannst dein Konto jederzeit in den Einstellungen löschen; dabei werden alle zugehörigen Dateien und personenbezogenen Daten dauerhaft entfernt. Session-Daten verfallen nach {{sessionDays}} Tagen Inaktivität.",
     "s3BodyRetention": "Hochgeladene Dateien werden automatisch nach {{days}} Tagen gelöscht, auch wenn dein Konto weiterhin aktiv ist.",
     "s3BodyNoRetention": "Hochgeladene Dateien werden gespeichert, bis du sie manuell löschst oder dein Konto löschst.",
     "s4Title": "4. Deine Rechte",
@@ -732,7 +732,13 @@
     "version": "Sharely – Open-Source-Dateifreigabe · Datenschutzerklärung",
     "dataAuditLog": "IP-Adresse, Aktionstyp, Zeitstempel (Audit-Log)",
     "purposeAuditLog": "Sicherheitsüberwachung & Missbrauchsprävention",
-    "s3BodyAuditLog": "Audit-Log-Einträge (IP-Adresse, Aktion, Zeitstempel) werden nach 90 Tagen automatisch gelöscht."
+    "s3BodyAuditLog": "Audit-Log-Einträge (IP-Adresse, Aktion, Zeitstempel) werden nach 90 Tagen automatisch gelöscht.",
+    "dataServerLog": "Gekürzte IP-Adresse, Zeitstempel, aufgerufene URL, Statuscode, Antwortgröße und -zeit (Server-Log)",
+    "purposeServerLog": "Betrieb & Fehlersuche",
+    "s3BodyServerLog": "Server-Logs enthalten nur gekürzte IP-Adressen (IPv4 ohne die letzte Stelle, IPv6 nur die ersten 48 Bit). Sie haben keine feste Löschfrist: Die ältesten Einträge werden gelöscht, sobald die Logs ihre maximale Größe erreichen.",
+    "dataEmail": "E-Mail-Adresse (optional)",
+    "purposeEmail": "Kontobestätigung & Zurücksetzen des Passworts",
+    "lastUpdated": "Stand: {{date}}"
   },
   "cookieBanner": {
     "text": "Diese Website verwendet Cloudflare Web Analytics (ohne Cookies) zur Analyse des Datenverkehrs.",

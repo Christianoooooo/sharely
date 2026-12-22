@@ -532,9 +532,9 @@
     "basisContract": "第 6(1)(b) 条 – 合同履行",
     "basisLegitimate": "第 6(1)(f) 条 – 合法利益",
     "basisConsent": "第 6(1)(a) 条 – 同意",
-    "s2NoEmail": "我们不收集电子邮件地址、真实姓名、电话号码或位置数据。",
+    "s2NotCollected": "我们不收集真实姓名、电话号码或位置数据。",
     "s3Title": "3. 数据保留",
-    "s3Body": "账户数据（用户名、头像）在账户存在期间保留。您可以随时在设置中删除账户；所有相关文件和个人数据将被永久删除。会话数据在{{sessionDays}}天不活动后过期。",
+    "s3Body": "账户数据（用户名、电子邮件地址、头像）在账户存在期间保留。您可以随时在设置中删除账户；所有相关文件和个人数据将被永久删除。会话数据在{{sessionDays}}天不活动后过期。",
     "s3BodyRetention": "上传的文件将在 {{days}} 天后自动删除，即使您的账户仍处于活跃状态。",
     "s3BodyNoRetention": "上传的文件将保留至您手动删除或删除账户为止。",
     "s4Title": "4. 您的权利",
@@ -579,7 +579,13 @@
     "version": "Sharely – 开源文件共享 · 隐私政策",
     "dataAuditLog": "IP 地址、操作类型、时间戳（审计日志）",
     "purposeAuditLog": "安全监控与滥用预防",
-    "s3BodyAuditLog": "审计日志条目（IP 地址、操作、时间戳）在 90 天后自动删除。"
+    "s3BodyAuditLog": "审计日志条目（IP 地址、操作、时间戳）在 90 天后自动删除。",
+    "dataServerLog": "截断的 IP 地址、时间戳、请求的 URL、状态码、响应大小和响应时间（服务器日志）",
+    "purposeServerLog": "运行与故障排查",
+    "s3BodyServerLog": "服务器日志仅包含截断的 IP 地址（IPv4 去除最后一段，IPv6 仅保留前 48 位）。日志没有固定的保留期限：达到最大大小后，最旧的条目会被删除。",
+    "dataEmail": "电子邮件地址（可选）",
+    "purposeEmail": "账户验证与密码重置",
+    "lastUpdated": "最后更新：{{date}}"
   },
   "cookieBanner": {
     "text": "本站使用 Cloudflare Web Analytics（无 Cookie）了解流量情况。",

@@ -532,9 +532,9 @@
     "basisContract": "Art. 6(1)(b) – esecuzione di un contratto",
     "basisLegitimate": "Art. 6(1)(f) – interesse legittimo",
     "basisConsent": "Art. 6(1)(a) – consenso",
-    "s2NoEmail": "Non raccogliamo indirizzi e-mail, nomi reali, numeri di telefono né dati di localizzazione.",
+    "s2NotCollected": "Non raccogliamo nomi reali, numeri di telefono né dati di localizzazione.",
     "s3Title": "3. Conservazione",
-    "s3Body": "I dati dell'account (nome utente, foto profilo) vengono conservati finché l'account esiste. Puoi eliminare il tuo account in qualsiasi momento nelle Impostazioni; tutti i file e i dati personali associati verranno rimossi definitivamente. I dati di sessione scadono dopo {{sessionDays}} giorni di inattività.",
+    "s3Body": "I dati dell'account (nome utente, indirizzo e-mail, foto profilo) vengono conservati finché l'account esiste. Puoi eliminare il tuo account in qualsiasi momento nelle Impostazioni; tutti i file e i dati personali associati verranno rimossi definitivamente. I dati di sessione scadono dopo {{sessionDays}} giorni di inattività.",
     "s3BodyRetention": "I file caricati vengono eliminati automaticamente dopo {{days}} giorni, anche se il tuo account rimane attivo.",
     "s3BodyNoRetention": "I file caricati vengono conservati finché non li elimini manualmente o non elimini il tuo account.",
     "s4Title": "4. I tuoi diritti",
@@ -579,7 +579,13 @@
     "version": "Sharely – condivisione file open source · Informativa sulla privacy",
     "dataAuditLog": "Indirizzo IP, tipo di azione, timestamp (registro di controllo)",
     "purposeAuditLog": "Monitoraggio della sicurezza e prevenzione degli abusi",
-    "s3BodyAuditLog": "Le voci del registro di controllo (indirizzo IP, azione, timestamp) vengono eliminate automaticamente dopo 90 giorni."
+    "s3BodyAuditLog": "Le voci del registro di controllo (indirizzo IP, azione, timestamp) vengono eliminate automaticamente dopo 90 giorni.",
+    "dataServerLog": "Indirizzo IP troncato, timestamp, URL richiesto, codice di stato, dimensione e tempo di risposta (log del server)",
+    "purposeServerLog": "Funzionamento e risoluzione dei problemi",
+    "s3BodyServerLog": "I log del server contengono solo indirizzi IP troncati (IPv4 senza l'ultimo ottetto, IPv6 solo i primi 48 bit). Non hanno un periodo di conservazione fisso: le voci più vecchie vengono eliminate quando i log raggiungono la dimensione massima.",
+    "dataEmail": "Indirizzo e-mail (facoltativo)",
+    "purposeEmail": "Verifica dell'account e reimpostazione della password",
+    "lastUpdated": "Ultimo aggiornamento: {{date}}"
   },
   "cookieBanner": {
     "text": "Questo sito utilizza Cloudflare Web Analytics (senza cookie) per comprendere il traffico.",

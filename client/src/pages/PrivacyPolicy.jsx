@@ -5,8 +5,11 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { LanguageSelector } from '@/components/LanguageSelector';
 
+// Bump whenever the policy texts change; section 7 promises a revision date.
+const LAST_UPDATED = '2026-12-22';
+
 export default function PrivacyPolicy() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [ops, setOps] = useState(null);
 
   useEffect(() => {
@@ -42,7 +45,14 @@ export default function PrivacyPolicy() {
           <LanguageSelector />
         </div>
 
-        <h1 className="text-3xl font-bold">{t('privacy.title')}</h1>
+        <div className="space-y-1">
+          <h1 className="text-3xl font-bold">{t('privacy.title')}</h1>
+          <p className="text-sm text-muted-foreground">
+            {t('privacy.lastUpdated', {
+              date: new Date(LAST_UPDATED).toLocaleDateString(i18n.language, { dateStyle: 'long', timeZone: 'UTC' }),
+            })}
+          </p>
+        </div>
 
         {/* Incomplete warning – only shown when fields are missing */}
         {isIncomplete && (
@@ -86,6 +96,11 @@ export default function PrivacyPolicy() {
                 <Td>{t('privacy.basisContract')}</Td>
               </tr>
               <tr>
+                <Td>{t('privacy.dataEmail')}</Td>
+                <Td>{t('privacy.purposeEmail')}</Td>
+                <Td>{t('privacy.basisContract')}</Td>
+              </tr>
+              <tr>
                 <Td>{t('privacy.dataFiles')}</Td>
                 <Td>{t('privacy.purposeService')}</Td>
                 <Td>{t('privacy.basisContract')}</Td>
@@ -105,9 +120,14 @@ export default function PrivacyPolicy() {
                 <Td>{t('privacy.purposeAuditLog')}</Td>
                 <Td>{t('privacy.basisLegitimate')}</Td>
               </tr>
+              <tr>
+                <Td>{t('privacy.dataServerLog')}</Td>
+                <Td>{t('privacy.purposeServerLog')}</Td>
+                <Td>{t('privacy.basisLegitimate')}</Td>
+              </tr>
             </tbody>
           </table>
-          <p className="text-sm text-muted-foreground mt-3">{t('privacy.s2NoEmail')}</p>
+          <p className="text-sm text-muted-foreground mt-3">{t('privacy.s2NotCollected')}</p>
         </Section>
 
         <Section title={t('privacy.s3Title')}>
@@ -118,6 +138,7 @@ export default function PrivacyPolicy() {
             <p>{t('privacy.s3BodyNoRetention')}</p>
           )}
           <p>{t('privacy.s3BodyAuditLog')}</p>
+          <p>{t('privacy.s3BodyServerLog')}</p>
         </Section>
 
         <Section title={t('privacy.s4Title')}>

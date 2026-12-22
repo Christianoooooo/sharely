@@ -685,9 +685,9 @@
     "basisContract": "Art. 6(1)(b) – performance of a contract",
     "basisLegitimate": "Art. 6(1)(f) – legitimate interest",
     "basisConsent": "Art. 6(1)(a) – consent",
-    "s2NoEmail": "We do not collect email addresses, real names, phone numbers, or location data.",
+    "s2NotCollected": "We do not collect real names, phone numbers, or location data.",
     "s3Title": "3. Retention",
-    "s3Body": "Account data (username, profile picture) is stored for as long as your account exists. You can delete your account at any time in Settings; all associated files and personal data will be permanently removed. Session data expires after {{sessionDays}} days of inactivity.",
+    "s3Body": "Account data (username, email address, profile picture) is stored for as long as your account exists. You can delete your account at any time in Settings; all associated files and personal data will be permanently removed. Session data expires after {{sessionDays}} days of inactivity.",
     "s3BodyRetention": "Uploaded files are automatically deleted after {{days}} days, even if your account remains active.",
     "s3BodyNoRetention": "Uploaded files are retained until you delete them manually or delete your account.",
     "s4Title": "4. Your Rights",
@@ -732,7 +732,13 @@
     "version": "Sharely – open-source file sharing · Privacy Policy",
     "dataAuditLog": "IP address, action type, timestamp (Audit Log)",
     "purposeAuditLog": "Security monitoring & abuse prevention",
-    "s3BodyAuditLog": "Audit log entries (IP address, action, timestamp) are automatically deleted after 90 days."
+    "s3BodyAuditLog": "Audit log entries (IP address, action, timestamp) are automatically deleted after 90 days.",
+    "dataServerLog": "Truncated IP address, timestamp, requested URL, status code, response size and time (server log)",
+    "purposeServerLog": "Operation & troubleshooting",
+    "s3BodyServerLog": "Server logs contain only truncated IP addresses (IPv4 without the last octet, IPv6 only the first 48 bits). They have no fixed retention period: the oldest entries are deleted once the logs reach their maximum size.",
+    "dataEmail": "Email address (optional)",
+    "purposeEmail": "Account verification & password reset",
+    "lastUpdated": "Last updated: {{date}}"
   },
   "cookieBanner": {
     "text": "This site uses Cloudflare Web Analytics (cookie-free) to understand traffic.",
