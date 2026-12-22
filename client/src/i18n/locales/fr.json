@@ -579,7 +579,10 @@
     "version": "Sharely – partage de fichiers open source · Politique de confidentialité",
     "dataAuditLog": "Adresse IP, type d'action, horodatage (journal d'audit)",
     "purposeAuditLog": "Surveillance de sécurité et prévention des abus",
-    "s3BodyAuditLog": "Les entrées du journal d'audit (adresse IP, action, horodatage) sont automatiquement supprimées après 90 jours."
+    "s3BodyAuditLog": "Les entrées du journal d'audit (adresse IP, action, horodatage) sont automatiquement supprimées après 90 jours.",
+    "dataServerLog": "Adresse IP tronquée, horodatage, URL demandée, code de statut, taille et temps de réponse (journal du serveur)",
+    "purposeServerLog": "Exploitation et dépannage",
+    "s3BodyServerLog": "Les journaux du serveur ne contiennent que des adresses IP tronquées (IPv4 sans le dernier octet, IPv6 limitée aux 48 premiers bits). Ils n'ont pas de durée de conservation fixe : les entrées les plus anciennes sont supprimées dès que les journaux atteignent leur taille maximale."
   },
   "cookieBanner": {
     "text": "Ce site utilise Cloudflare Web Analytics (sans cookies) pour comprendre le trafic.",

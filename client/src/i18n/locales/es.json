@@ -579,7 +579,10 @@
     "version": "Sharely – compartición de archivos de código abierto · Política de privacidad",
     "dataAuditLog": "Dirección IP, tipo de acción, marca de tiempo (registro de auditoría)",
     "purposeAuditLog": "Supervisión de seguridad y prevención de abusos",
-    "s3BodyAuditLog": "Las entradas del registro de auditoría (dirección IP, acción, marca de tiempo) se eliminan automáticamente después de 90 días."
+    "s3BodyAuditLog": "Las entradas del registro de auditoría (dirección IP, acción, marca de tiempo) se eliminan automáticamente después de 90 días.",
+    "dataServerLog": "Dirección IP truncada, marca de tiempo, URL solicitada, código de estado, tamaño y tiempo de respuesta (registro del servidor)",
+    "purposeServerLog": "Funcionamiento y resolución de problemas",
+    "s3BodyServerLog": "Los registros del servidor solo contienen direcciones IP truncadas (IPv4 sin el último octeto, IPv6 solo los primeros 48 bits). No tienen un plazo de conservación fijo: las entradas más antiguas se eliminan cuando los registros alcanzan su tamaño máximo."
   },
   "cookieBanner": {
     "text": "Este sitio utiliza Cloudflare Web Analytics (sin cookies) para entender el tráfico.",

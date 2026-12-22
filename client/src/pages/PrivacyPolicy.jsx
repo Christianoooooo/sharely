@@ -105,6 +105,11 @@ export default function PrivacyPolicy() {
                 <Td>{t('privacy.purposeAuditLog')}</Td>
                 <Td>{t('privacy.basisLegitimate')}</Td>
               </tr>
+              <tr>
+                <Td>{t('privacy.dataServerLog')}</Td>
+                <Td>{t('privacy.purposeServerLog')}</Td>
+                <Td>{t('privacy.basisLegitimate')}</Td>
+              </tr>
             </tbody>
           </table>
           <p className="text-sm text-muted-foreground mt-3">{t('privacy.s2NoEmail')}</p>
@@ -118,6 +123,7 @@ export default function PrivacyPolicy() {
             <p>{t('privacy.s3BodyNoRetention')}</p>
           )}
           <p>{t('privacy.s3BodyAuditLog')}</p>
+          <p>{t('privacy.s3BodyServerLog')}</p>
         </Section>
 
         <Section title={t('privacy.s4Title')}>

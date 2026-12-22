@@ -732,7 +732,10 @@
     "version": "Sharely – Open-Source-Dateifreigabe · Datenschutzerklärung",
     "dataAuditLog": "IP-Adresse, Aktionstyp, Zeitstempel (Audit-Log)",
     "purposeAuditLog": "Sicherheitsüberwachung & Missbrauchsprävention",
-    "s3BodyAuditLog": "Audit-Log-Einträge (IP-Adresse, Aktion, Zeitstempel) werden nach 90 Tagen automatisch gelöscht."
+    "s3BodyAuditLog": "Audit-Log-Einträge (IP-Adresse, Aktion, Zeitstempel) werden nach 90 Tagen automatisch gelöscht.",
+    "dataServerLog": "Gekürzte IP-Adresse, Zeitstempel, aufgerufene URL, Statuscode, Antwortgröße und -zeit (Server-Log)",
+    "purposeServerLog": "Betrieb & Fehlersuche",
+    "s3BodyServerLog": "Server-Logs enthalten nur gekürzte IP-Adressen (IPv4 ohne die letzte Stelle, IPv6 nur die ersten 48 Bit). Sie haben keine feste Löschfrist: Die ältesten Einträge werden gelöscht, sobald die Logs ihre maximale Größe erreichen."
   },
   "cookieBanner": {
     "text": "Diese Website verwendet Cloudflare Web Analytics (ohne Cookies) zur Analyse des Datenverkehrs.",

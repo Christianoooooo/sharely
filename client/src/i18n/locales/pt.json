@@ -579,7 +579,10 @@
     "version": "Sharely – partilha de ficheiros open source · Política de privacidade",
     "dataAuditLog": "Endereço IP, tipo de ação, carimbo de data/hora (registo de auditoria)",
     "purposeAuditLog": "Monitorização de segurança e prevenção de abusos",
-    "s3BodyAuditLog": "As entradas do registo de auditoria (endereço IP, ação, carimbo de data/hora) são eliminadas automaticamente após 90 dias."
+    "s3BodyAuditLog": "As entradas do registo de auditoria (endereço IP, ação, carimbo de data/hora) são eliminadas automaticamente após 90 dias.",
+    "dataServerLog": "Endereço IP truncado, carimbo de data/hora, URL solicitado, código de estado, tamanho e tempo de resposta (registo do servidor)",
+    "purposeServerLog": "Funcionamento e resolução de problemas",
+    "s3BodyServerLog": "Os registos do servidor contêm apenas endereços IP truncados (IPv4 sem o último octeto, IPv6 apenas os primeiros 48 bits). Não têm um prazo de conservação fixo: as entradas mais antigas são eliminadas quando os registos atingem o tamanho máximo."
   },
   "cookieBanner": {
     "text": "Este site utiliza o Cloudflare Web Analytics (sem cookies) para compreender o tráfego.",

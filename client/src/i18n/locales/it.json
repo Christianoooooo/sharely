@@ -579,7 +579,10 @@
     "version": "Sharely – condivisione file open source · Informativa sulla privacy",
     "dataAuditLog": "Indirizzo IP, tipo di azione, timestamp (registro di controllo)",
     "purposeAuditLog": "Monitoraggio della sicurezza e prevenzione degli abusi",
-    "s3BodyAuditLog": "Le voci del registro di controllo (indirizzo IP, azione, timestamp) vengono eliminate automaticamente dopo 90 giorni."
+    "s3BodyAuditLog": "Le voci del registro di controllo (indirizzo IP, azione, timestamp) vengono eliminate automaticamente dopo 90 giorni.",
+    "dataServerLog": "Indirizzo IP troncato, timestamp, URL richiesto, codice di stato, dimensione e tempo di risposta (log del server)",
+    "purposeServerLog": "Funzionamento e risoluzione dei problemi",
+    "s3BodyServerLog": "I log del server contengono solo indirizzi IP troncati (IPv4 senza l'ultimo ottetto, IPv6 solo i primi 48 bit). Non hanno un periodo di conservazione fisso: le voci più vecchie vengono eliminate quando i log raggiungono la dimensione massima."
   },
   "cookieBanner": {
     "text": "Questo sito utilizza Cloudflare Web Analytics (senza cookie) per comprendere il traffico.",

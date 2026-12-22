@@ -579,7 +579,10 @@
     "version": "Sharely – 开源文件共享 · 隐私政策",
     "dataAuditLog": "IP 地址、操作类型、时间戳（审计日志）",
     "purposeAuditLog": "安全监控与滥用预防",
-    "s3BodyAuditLog": "审计日志条目（IP 地址、操作、时间戳）在 90 天后自动删除。"
+    "s3BodyAuditLog": "审计日志条目（IP 地址、操作、时间戳）在 90 天后自动删除。",
+    "dataServerLog": "截断的 IP 地址、时间戳、请求的 URL、状态码、响应大小和响应时间（服务器日志）",
+    "purposeServerLog": "运行与故障排查",
+    "s3BodyServerLog": "服务器日志仅包含截断的 IP 地址（IPv4 去除最后一段，IPv6 仅保留前 48 位）。日志没有固定的保留期限：达到最大大小后，最旧的条目会被删除。"
   },
   "cookieBanner": {
     "text": "本站使用 Cloudflare Web Analytics（无 Cookie）了解流量情况。",

@@ -732,7 +732,10 @@
     "version": "Sharely – open-source file sharing · Privacy Policy",
     "dataAuditLog": "IP address, action type, timestamp (Audit Log)",
     "purposeAuditLog": "Security monitoring & abuse prevention",
-    "s3BodyAuditLog": "Audit log entries (IP address, action, timestamp) are automatically deleted after 90 days."
+    "s3BodyAuditLog": "Audit log entries (IP address, action, timestamp) are automatically deleted after 90 days.",
+    "dataServerLog": "Truncated IP address, timestamp, requested URL, status code, response size and time (server log)",
+    "purposeServerLog": "Operation & troubleshooting",
+    "s3BodyServerLog": "Server logs contain only truncated IP addresses (IPv4 without the last octet, IPv6 only the first 48 bits). They have no fixed retention period: the oldest entries are deleted once the logs reach their maximum size."
   },
   "cookieBanner": {
     "text": "This site uses Cloudflare Web Analytics (cookie-free) to understand traffic.",
