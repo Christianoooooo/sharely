@@ -470,6 +470,8 @@ Document singleton (`_id: 'singleton'`) :
   operatorName:        String
   operatorAddress:     String
   operatorEmail:       String
+  hosterName:          String
+  hosterLocation:      String
   cloudflareAnalytics: Boolean
   fileRetentionDays:   Number (0 = désactivé)
   encryptionAtRest:    Boolean
@@ -693,6 +695,8 @@ GET /api/site-settings
   "operatorName": "Musterfirma GmbH",
   "operatorAddress": "Musterstr. 1, 12345 Musterstadt",
   "operatorEmail": "datenschutz@example.com",
+  "hosterName": "Hetzner Online GmbH",
+  "hosterLocation": "Deutschland",
   "cloudflareAnalytics": false,
   "fileRetentionDays": 365,
   "encryptionAtRest": false,
@@ -1131,7 +1135,7 @@ Le tableau de bord administrateur (`/admin/*`) est accessible uniquement aux uti
 
 ### Paramètres du site (`/admin/site-settings`)
 
-- Informations de l'opérateur (nom, adresse, e-mail)
+- Informations de l'opérateur (nom, adresse, e-mail, hébergeur)
 - Activer Cloudflare Analytics
 - Période de rétention des fichiers
 - Durée des sessions

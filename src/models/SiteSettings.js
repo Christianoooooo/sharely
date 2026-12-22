@@ -5,6 +5,9 @@ const siteSettingsSchema = new mongoose.Schema({
   operatorName: { type: String, default: '' },
   operatorAddress: { type: String, default: '' },
   operatorEmail: { type: String, default: '' },
+  // Hosting provider named as data processor in the privacy policy. Empty = self-hosted.
+  hosterName: { type: String, default: '' },
+  hosterLocation: { type: String, default: '' },
   cloudflareAnalytics: { type: Boolean, default: false },
   fileRetentionDays: { type: Number, default: 0 },
   encryptionAtRest: { type: Boolean, default: false },
