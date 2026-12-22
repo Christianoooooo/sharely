@@ -16,6 +16,9 @@ RUN npm ci --omit=dev
 # it stays in the image for `npm run migrate:*`.
 RUN npm install -g npm@12 && npm cache clean --force
 
+# Existing volumes belong to 100:101. Created before apk so no package can claim these IDs.
+RUN addgroup -S -g 101 appgroup && adduser -S -u 100 -G appgroup appuser
+
 # Picks up Alpine security fixes released after the base image was built.
 RUN apk upgrade --no-cache && apk add --no-cache ffmpeg ghostscript
 
@@ -26,8 +29,7 @@ COPY DOCUMENTATION.md ./
 COPY docs/*.md ./docs/
 COPY --from=builder /app/client/dist ./client/dist/
 
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup \
-  && mkdir -p uploads control thumbjobs \
+RUN mkdir -p uploads control thumbjobs \
   && chown appuser:appgroup uploads control thumbjobs
 
 USER appuser
