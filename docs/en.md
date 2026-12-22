@@ -342,6 +342,8 @@ All variables are loaded from `.env` (via `dotenv`). The file `.env.example` con
 
 ### Automatic Updates
 
+> ⚠️ **Coming from v1.4.0 or earlier?** MongoDB moved from 7 to 9, and MongoDB 9 cannot open data from version 7. Read [Upgrading to MongoDB 9](../README.md#upgrading-to-mongodb-9) before running `docker compose up -d`.
+
 The admin panel (**Admin → Site Settings → Version & Updates**) always shows the installed version and whether an update is available.
 
 **What "update available" is based on** is controlled by `UPDATE_CHANNEL`:
@@ -349,7 +351,7 @@ The admin panel (**Admin → Site Settings → Version & Updates**) always shows
 - `release` (default) — the installed version is compared against the latest **GitHub release tag**. Suitable if a release is created for each version.
 - `branch` — the installed **commit** is compared against the tip of `UPDATE_BRANCH`. An update is available as soon as there are new commits on the branch — no release needed. The installed version/commit is reported by the updater container, so this mode requires the updater to be running.
 
-Optionally, an update can be applied with one click. This is handled by a dedicated `updater` container — the **only** component with access to the Docker socket. The web app never touches the socket: it only places a request file in a shared volume, and the updater then runs `git pull` + `docker compose build app thumbnailer` + `docker compose up -d app thumbnailer`.
+Optionally, an update can be applied with one click. This is handled by a dedicated `updater` container — the **only** component with access to the Docker socket. The web app never touches the socket: it only places a request file in a shared volume, and the updater then runs `git pull` + `docker compose build app thumbnailer` + `docker compose up -d --no-deps app thumbnailer`.
 
 > ⚠️ **Security note:** The updater mounts the Docker socket, which is equivalent to root on the host. Only enable it if you consciously accept this trade-off. A compromised web app can at most trigger a rebuild from the configured branch — no arbitrary host commands. To ensure this, the shared control directory is owned by `root` and has the sticky bit (`1777`): the app may only create `update.request` and write `update.state`, but cannot replace the updater's files or swap them for symlinks.
 

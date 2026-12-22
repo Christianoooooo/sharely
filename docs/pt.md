@@ -342,6 +342,8 @@ Todas as variáveis são carregadas de `.env` (via `dotenv`). O arquivo `.env.ex
 
 ### Atualizações automáticas
 
+> ⚠️ **Vem da v1.4.0 ou anterior?** O MongoDB passou da versão 7 para a 9, e o MongoDB 9 não consegue abrir dados da versão 7. Leia [Upgrading to MongoDB 9](../README.md#upgrading-to-mongodb-9) (em inglês) antes de executar `docker compose up -d`.
+
 O painel de administração (**Admin → Definições do site → Versão e atualizações**) mostra sempre a versão instalada e se há uma atualização disponível.
 
 **Em que se baseia «atualização disponível»** é controlado por `UPDATE_CHANNEL`:
@@ -349,7 +351,7 @@ O painel de administração (**Admin → Definições do site → Versão e atua
 - `release` (padrão) — a versão instalada é comparada com a **tag de release do GitHub** mais recente. Adequado quando se cria uma release para cada versão.
 - `branch` — o **commit** instalado é comparado com a ponta de `UPDATE_BRANCH`. Há uma atualização disponível assim que existem novos commits no branch — sem necessidade de release. A versão/commit instalado é comunicado pelo contêiner do atualizador, por isso este modo requer que o atualizador esteja em execução.
 
-Opcionalmente, uma atualização pode ser instalada com um clique. Isso fica a cargo de um contêiner próprio `updater` — o **único** componente com acesso ao socket do Docker. A aplicação web nunca toca no socket: apenas coloca um arquivo de solicitação em um volume compartilhado, e o atualizador executa então `git pull` + `docker compose build app thumbnailer` + `docker compose up -d app thumbnailer`.
+Opcionalmente, uma atualização pode ser instalada com um clique. Isso fica a cargo de um contêiner próprio `updater` — o **único** componente com acesso ao socket do Docker. A aplicação web nunca toca no socket: apenas coloca um arquivo de solicitação em um volume compartilhado, e o atualizador executa então `git pull` + `docker compose build app thumbnailer` + `docker compose up -d --no-deps app thumbnailer`.
 
 > ⚠️ **Nota de segurança:** O atualizador monta o socket do Docker, o que equivale a permissões de root no host. Ative-o somente se aceitar conscientemente este compromisso. Uma aplicação web comprometida pode, no máximo, desencadear uma reconstrução a partir do branch configurado — nenhum comando arbitrário no host. Para isso, o diretório de controle compartilhado pertence a `root` e tem o sticky bit (`1777`): a aplicação só pode criar `update.request` e escrever `update.state`, mas não pode substituir arquivos do atualizador nem trocá-los por links simbólicos.
 
