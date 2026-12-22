@@ -159,6 +159,8 @@ If `LDAP_URL` is left blank, login behaves exactly as before.
 
 ## Automatic Updates
 
+> ⚠️ **Coming from v1.4.0 or earlier?** MongoDB moved from 7 to 9. Read [Upgrading to MongoDB 9](#upgrading-to-mongodb-9) before running `docker compose up -d`.
+
 The admin panel (**Admin → Site Settings → Version & Updates**) always shows the installed version and whether an update is available.
 
 **How "update available" is determined** depends on `UPDATE_CHANNEL`:
@@ -166,7 +168,7 @@ The admin panel (**Admin → Site Settings → Version & Updates**) always shows
 - `release` (default) — the installed version is compared against the latest **GitHub release tag**. Use this if you cut a release for each version.
 - `branch` — the installed **commit** is compared against the tip of `UPDATE_BRANCH`. An update is available whenever there are new commits on the branch, so you don't need to create a release. The installed version/commit is reported by the updater container, so this channel needs the updater running.
 
-Optionally, admins can apply updates with one click. This is handled by a dedicated `updater` container — the **only** component with Docker socket access. The web app never touches the socket: it just drops a request file into a shared volume, and the updater runs `git pull` + `docker compose build app thumbnailer` + `docker compose up -d app thumbnailer`.
+Optionally, admins can apply updates with one click. This is handled by a dedicated `updater` container — the **only** component with Docker socket access. The web app never touches the socket: it just drops a request file into a shared volume, and the updater runs `git pull` + `docker compose build app thumbnailer` + `docker compose up -d --no-deps app thumbnailer`.
 
 > ⚠️ **Security note:** the updater mounts the Docker socket, which is equivalent to root on the host. Enable self-update only if you accept that trade-off. If the web app is compromised, the worst it can trigger is a rebuild from your configured branch — it cannot run arbitrary host commands.
 
@@ -184,6 +186,42 @@ When you click **Install update**, the app container is rebuilt and restarted; i
 
 > **Updating the updater itself:** the updater only rebuilds the `app` and `thumbnailer` containers, never itself. After changing anything under `updater/`, rebuild it once manually:
 > `docker compose --profile updater up -d --build updater`
+
+### Upgrading to MongoDB 9
+
+Since v1.5.0, `docker-compose.yml` uses `mongo:9`, which **cannot open data files from MongoDB 7**: the container keeps restarting with `Wrong mongod version`. The data stays untouched. New installations are not affected.
+
+sharely also runs against MongoDB 7, so you can update the app now and the database later. **Install update** in the admin panel never touches the database container. By hand, use `--no-deps`:
+
+```bash
+git pull
+docker compose build --pull app thumbnailer
+docker compose up -d --no-deps app thumbnailer
+```
+
+Until the database is upgraded, don't run `docker compose up -d` without `--no-deps`.
+
+To upgrade the database, go through MongoDB 8.0:
+
+1. Back it up while the old version is still running:
+
+   ```bash
+   docker compose exec -T mongo sh -c 'mongodump --archive --gzip -u root -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin' > mongo-backup.gz
+   ```
+
+2. Change `mongo:9` to `mongo:8.0` in `docker-compose.yml`, then run:
+
+   ```bash
+   docker compose up -d --no-deps --wait mongo
+   docker compose exec -T mongo sh -c 'mongosh --quiet -u root -p "$MONGO_INITDB_ROOT_PASSWORD" --eval "db.adminCommand({ setFeatureCompatibilityVersion: \"8.0\", confirm: true })"'
+   ```
+
+3. Once that prints `{ ok: 1 }`, change it back to `mongo:9` and run:
+
+   ```bash
+   docker compose up -d --no-deps --wait mongo
+   docker compose exec -T mongo sh -c 'mongosh --quiet -u root -p "$MONGO_INITDB_ROOT_PASSWORD" --eval "db.adminCommand({ setFeatureCompatibilityVersion: \"9.0\", confirm: true })"'
+   ```
 
 ## API Usage
 
